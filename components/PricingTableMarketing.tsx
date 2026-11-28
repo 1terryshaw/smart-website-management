@@ -66,9 +66,9 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
           const isExpanded = !!expanded[tier.id];
           // SWM funnel routing: tiers route to the contact/preview form and carry the plan + billing period.
           const cycle = annual ? "annual" : "monthly";
-          // Both Website plans retain the selected billing cycle.
+          // Website and Funnel plans retain the selected billing cycle.
           const isLeadsPlus = tier.id === "reviews_plus";
-          const ctaHref = isFree ? "/contact" : isLeadsPlus ? `${LEADS_PLUS_START}?mode=trial&cycle=${cycle}` : `/contact?plan=${tier.id === "website" ? "website" : "website-49"}&cycle=${cycle}`;
+          const ctaHref = isFree ? "/contact" : isLeadsPlus ? `${LEADS_PLUS_START}?mode=trial&cycle=${cycle}` : `/contact?plan=${tier.id === "funnel" ? "funnel" : tier.id === "website" ? "website" : "website-49"}&cycle=${cycle}`;
           const secondaryHref = isLeadsPlus ? `${LEADS_PLUS_START}?mode=direct&cycle=${cycle}` : ctaHref;
 
           return (

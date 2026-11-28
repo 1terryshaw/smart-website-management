@@ -3,7 +3,7 @@
 // All directory pricing pages, UpgradeModal, and Stripe checkout flows import from here.
 // DO NOT hardcode prices, tier names, or feature lists elsewhere.
 
-export type TierId = 'verified' | 'reviews_plus' | 'website_basic' | 'website';
+export type TierId = 'verified' | 'reviews_plus' | 'website_basic' | 'funnel' | 'website';
 
 export interface CTA {
   label: string;
@@ -43,8 +43,8 @@ export interface Tier {
   monthlyOnly?: boolean;
   /** Small print under the CTA. */
   footnote?: string;
-  /** Service tier: Website $49 vs Website + AI Receptionist $99. */
-  billingTier?: 'website' | 'website_receptionist';
+  /** Service tier: Website $49 vs Website + Funnel + AI Receptionist $99. */
+  billingTier?: 'website' | 'website_receptionist' | 'funnel';
 }
 
 export const WEBSITE_TRIAL_FOOTNOTE =
@@ -52,6 +52,9 @@ export const WEBSITE_TRIAL_FOOTNOTE =
 
 export const WEBSITE_ANNUAL_FOOTNOTE =
   'One payment — no trial. Free preview first: approve it and it goes live the same day. No contract. Cancel anytime.';
+
+export const FUNNEL_STAGED_COPY =
+  'Already have a website you like? We build the funnel that feeds it. Join the start list today — no card taken and nothing charged until we confirm your start; when checkout opens it runs on the same terms: 14-day free trial, card required, live on approval.';
 
 export const TIERS: Record<TierId, Tier> = {
   // leads-plus-fleet-fan-v1 (card spec, CEO R9): the Free card carries NO inquiry form — customers contact
@@ -133,17 +136,39 @@ export const TIERS: Record<TierId, Tier> = {
     annualFootnote: WEBSITE_ANNUAL_FOOTNOTE,
     anchored: false,
   },
+  funnel: {
+    id: 'funnel',
+    name: 'Funnel',
+    subtitle: FUNNEL_STAGED_COPY,
+    priceMonthlyUSD: 49,
+    priceAnnualUSD: 490,
+    stripeProductId: null,
+    stripePriceMonthlyId: null,
+    stripePriceAnnualId: null,
+    visibleFeatures: [
+      'Landing pages built to convert your best offer',
+      'Lead capture with instant email notification to you',
+      'Plugs into the website you already have',
+      'Leads inbox with tap counts',
+    ],
+    expandedFeatures: [],
+    cta: { label: 'Join the Funnel Start List', mode: 'intake' },
+    annualCta: { label: 'Get the Funnel — $490/yr', mode: 'intake' },
+    billingTier: 'funnel',
+    anchored: false,
+  },
   website: {
     id: 'website',
-    name: 'Website + AI Receptionist',
-    subtitle: 'Free preview first',
+    name: 'Website + Funnel + AI Receptionist',
+    subtitle: 'The upgrade — your website, funnel and AI receptionist',
     priceMonthlyUSD: 99,
     priceAnnualUSD: 990,
     stripeProductId: 'prod_VMZoJGkrEewful',
     stripePriceMonthlyId: 'price_1ULqfAB4nhVx1nmU1g2yvHjs',
     stripePriceAnnualId: 'price_1UMVBvB4nhVx1nmUr3yDlPtU',
     visibleFeatures: [
-      'Everything in Leads Plus, plus:',
+      'Everything in Website, plus:',
+      'Funnel landing pages + lead capture included',
       'Custom website built for your business, on your domain',
       'AI chat receptionist that answers visitors and emails you leads',
       'Mobile-friendly, fast, click-to-call',
@@ -152,7 +177,7 @@ export const TIERS: Record<TierId, Tier> = {
     ],
     expandedFeatures: [],
     cta: { label: 'Start 14-Day Free Trial', mode: 'intake' },
-    annualCta: { label: 'Get Website + AI Receptionist — $990/yr', mode: 'intake' },
+    annualCta: { label: 'Get Website + Funnel + AI Receptionist — $990/yr', mode: 'intake' },
     billingTier: 'website_receptionist',
     footnote: WEBSITE_TRIAL_FOOTNOTE,
     annualFootnote: WEBSITE_ANNUAL_FOOTNOTE,
@@ -177,7 +202,7 @@ export const TRIAL = {
 } as const;
 
 /** Ordered tier list for rendering the card grid (left → right). */
-export const TIER_ORDER: TierId[] = ['verified', 'reviews_plus', 'website_basic', 'website'];
+export const TIER_ORDER: TierId[] = ['verified', 'reviews_plus', 'website_basic', 'funnel', 'website'];
 
 /**
  * Legacy Growth price IDs — the Growth tier was removed per #596 (2026-06-18).

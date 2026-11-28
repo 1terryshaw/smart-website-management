@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { parseWebsiteIntake, signBillingHandoff } from '@/lib/billing-handoff';
+import { parseWebsiteIntake, signBillingHandoff, signStartListHandoff } from '@/lib/billing-handoff';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,6 +17,27 @@ export async function POST(request: NextRequest) {
   const vertical = process.env.BILLING_VERTICAL_SLUG;
   const secret = process.env.BILLING_HMAC_SECRET;
   const base = process.env.BILLING_SERVICE_URL;
+  if (intake.tier === 'funnel') {
+    try {
+      if (!vertical || !secret || !base) throw new Error('Start list not configured');
+      const service = new URL(base);
+      if (service.protocol !== 'https:') throw new Error('Billing requires HTTPS');
+      const token = signStartListHandoff(intake, vertical, secret);
+      const result = await fetch(new URL('/api/start-list', service), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vertical, token }),
+        cache: 'no-store',
+        redirect: 'error',
+        signal: AbortSignal.timeout(15000),
+      });
+      if (result.status !== 200) throw new Error('Start list unavailable');
+      return NextResponse.json({ state: 'held' }, { headers: { 'Cache-Control': 'no-store' } });
+    } catch {
+      return NextResponse.json({ error: 'Unable to save your request. Please try again later.' }, { status: 502 });
+    }
+  }
+
   if (!vertical || !secret || !base) {
     return NextResponse.json({ error: 'Online checkout is not available yet. Please use the contact form below.' }, { status: 503 });
   }

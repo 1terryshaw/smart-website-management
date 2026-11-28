@@ -24,5 +24,5 @@ export const AGENT = {
   priceNote: '$199/mo after a 7-day free trial, card required.',
   cta: 'Start 7-Day Free Trial',
   ctaNote: 'Card required',
-  starts: ['Free listing', 'Leads Plus', 'Website + AI Receptionist'],
+  starts: ['Free listing', 'Leads Plus', 'Website + Funnel + AI Receptionist'],
 } as const

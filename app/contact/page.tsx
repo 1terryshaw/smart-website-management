@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import WebsiteIntakeForm from '@/components/WebsiteIntakeForm'
 import {
   EMPTY_INTAKE,
   FIELD_LABELS,
@@ -68,15 +69,12 @@ export default function ContactPage() {
     loadToken()
   }, [])
 
-  // annual-v1: the pricing page's Website CTA carries the billing period. Nothing is charged here — the preview is free; the owner picks $99/month or $990/year when they approve it.
-  const [planNote, setPlanNote] = useState('')
+  const [websitePlan, setWebsitePlan] = useState<{ basic: boolean; annual: boolean } | null>(null)
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search)
-    // leads-plus-fleet-fan-v1: the $49 Website card (free preview first, same as the $99).
-    if (q.get('plan') === 'website-49') setPlanNote('You picked the Website at $49/month. Your preview is free and needs no card — you only pay if you approve it.')
-    if (q.get('plan') === 'website') setPlanNote(q.get('cycle') === 'annual'
-      ? 'You picked the Website at $990/year. Your preview is free and needs no card — when you approve it you can go live at $990/year (2 months free).'
-      : 'You picked the Website at $99/month. Your preview is free and needs no card — you only pay if you approve it.')
+    const query = new URLSearchParams(window.location.search)
+    if (query.get('plan') === 'website' || query.get('plan') === 'website-49') {
+      setWebsitePlan({ basic: query.get('plan') === 'website-49', annual: query.get('cycle') === 'annual' })
+    }
   }, [])
 
   async function handleSubmit(e: React.FormEvent) {
@@ -171,15 +169,18 @@ export default function ContactPage() {
       <section className="bg-smw-navy">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <span className="text-xs font-semibold uppercase tracking-widest text-smw-accent">Free Preview</span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white mt-2">Free 7-Day Website Preview</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mt-2">Your Website Preview</h1>
           <p className="text-gray-400 mt-3 max-w-lg">
             Tell us about your business. We&apos;ll review the details, build your preview, and send you the link. No charge to see it.
           </p>
         </div>
       </section>
 
-      <section className="bg-smw-off-white bg-grid">
+      {websitePlan && <WebsiteIntakeForm {...websitePlan} />}
+
+      <section id="contact-form" className="bg-smw-off-white bg-grid">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
+          <h2 className="text-xl font-bold text-smw-navy mb-4">Contact us about your preview</h2>
           {status === 'success' ? (
             <div className="bg-white rounded-xl p-8 border border-green-200 text-center">
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-50 flex items-center justify-center">
@@ -190,7 +191,6 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="relative bg-white rounded-xl p-5 sm:p-8 border border-gray-100 space-y-5">
-              {planNote && <p className="rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-900" data-testid="plan-note">{planNote}</p>}
               {/* Honeypot: off-screen (not display:none), hidden from assistive tech and the tab order. */}
               <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
                 <label htmlFor="contact_fax">Leave this field empty</label>

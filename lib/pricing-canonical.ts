@@ -8,12 +8,13 @@ export type TierId = 'verified' | 'reviews_plus' | 'website_basic' | 'website';
 export interface CTA {
   label: string;
   /**
-   * - 'trial' → Stripe Checkout with trial_period_days=30
+   * - 'trial' → Leads Plus 30-day trial
+   * - 'intake' → brand Website intake, then signed path=trial monthly / direct annual (monthly 14 days; annual no trial)
    * - 'direct' → Stripe Checkout with no trial
    * - 'free' → no Stripe; activates free tier on claim
    * - 'preview' → no Stripe; requests a free website preview (owner login required)
    */
-  mode: 'trial' | 'direct' | 'free' | 'preview';
+  mode: 'trial' | 'direct' | 'free' | 'preview' | 'intake';
 }
 
 export interface Tier {
@@ -33,22 +34,31 @@ export interface Tier {
   cta: CTA;
   /** Secondary CTA (optional, for trial + direct purchase pattern) */
   secondaryCta?: CTA;
+  /** Cycle-specific Website copy; annual is one payment without a trial. */
+  annualCta?: CTA;
+  annualFootnote?: string;
   /** Visually anchored on the card grid */
   anchored: boolean;
   /** Price is monthly only — no annual price; the annual toggle does not apply. */
   monthlyOnly?: boolean;
   /** Small print under the CTA. */
   footnote?: string;
-  /** Tier slug sent to /api/billing-redirect when it differs from `id` (the $49 card requests the same Website preview). */
-  billingTier?: 'website';
+  /** Service tier: Website $49 vs Website + AI Receptionist $99. */
+  billingTier?: 'website' | 'website_receptionist';
 }
+
+export const WEBSITE_TRIAL_FOOTNOTE =
+  'Free preview first — 14-day free trial, card required, no charge until day 14. Approve your preview and it goes live the same day. No contract. Cancel anytime.';
+
+export const WEBSITE_ANNUAL_FOOTNOTE =
+  'One payment — no trial. Free preview first: approve it and it goes live the same day. No contract. Cancel anytime.';
 
 export const TIERS: Record<TierId, Tier> = {
   // leads-plus-fleet-fan-v1 (card spec, CEO R9): the Free card carries NO inquiry form — customers contact
   // the business directly. Free and unclaimed listings never get a form.
   verified: {
     id: 'verified',
-    name: 'Verified',
+    name: 'Free',
     subtitle: 'Free forever — no credit card',
     priceMonthlyUSD: 0,
     priceAnnualUSD: 0,
@@ -56,7 +66,7 @@ export const TIERS: Record<TierId, Tier> = {
     stripePriceMonthlyId: null,
     stripePriceAnnualId: null,
     visibleFeatures: [
-      '"Verified" badge on your listing',
+      'Reviews Verified badge once claimed and Google profile linked',
       'Contact info, hours, services displayed',
       'Up to 3 photos',
       'Star rating + Google review count',
@@ -70,14 +80,13 @@ export const TIERS: Record<TierId, Tier> = {
   // R11 GO (leads-plus-canary-v1, CEO 2026-10-09): every surface that started a NEW $9 Reviews Plus checkout now
   // offers Leads Plus $19 USD/mo instead (id stays 'reviews_plus' — the listing tier slug Leads Plus is stored as;
   // /api/billing-redirect turns a new reviews_plus checkout into the leads_plus handoff). Same 30-day trial and
-  // "Skip trial, pay now" as Reviews Plus. Monthly only (R5). Existing $9 subs are untouched.
+  // "Skip trial, pay now" as Reviews Plus. Annual is $190 (10x monthly). Existing $9 subs are untouched.
   reviews_plus: {
     id: 'reviews_plus',
     name: 'Leads Plus',
-    subtitle: 'Most pros start here. Reviews Plus included.',
+    subtitle: 'Most pros start here. Leads Plus included.',
     priceMonthlyUSD: 19,
-    priceAnnualUSD: 0,
-    monthlyOnly: true,
+    priceAnnualUSD: 190,
     stripeProductId: 'prod_VPQ7Uzaq6ShYBv',
     stripePriceMonthlyId: 'price_1UObHCB4nhVx1nmU7yb9XJkY',
     stripePriceAnnualId: null,
@@ -85,28 +94,28 @@ export const TIERS: Record<TierId, Tier> = {
       'Customers send you inquiries straight from your listing page',
       'Every inquiry emailed to you instantly — reply from your inbox',
       'Your page content drafted from your listing — you approve every word',
-      'Reviews Plus included: top Google reviews + "Featured" badge',
+      'Leads Plus included: top Google reviews + "Featured" badge',
       'Up to 10 photos + hero cover image',
       'Leads inbox + button-tap counts in your dashboard',
     ],
     expandedFeatures: [
-      'All Verified features',
+      'All Free features',
       'Share link, QR code and ready-made bio / email-signature snippets',
       'Free guides to route inquiries to your phone, staff or a spreadsheet',
     ],
+    // S176 / t1540u: restore the pre-S169 Leads Plus CTA (30-day trial + skip-trial direct).
+    // Stripe product and price IDs unchanged. $199 7-day trial / fair-use are unchanged.
     cta: { label: 'Start 30-Day Free Trial', mode: 'trial' },
     secondaryCta: { label: 'Skip trial, pay now — $19/mo', mode: 'direct' },
     anchored: true,
   },
-  // leads-plus-fleet-fan-v1 (card spec): the $49 Website card. Same free-preview-first flow as the $99 card
-  // (billing-redirect tier 'website' → preview request; the plan is chosen when the owner approves the preview).
+  // Website intake precedes the billing trial path on both Website cards.
   website_basic: {
     id: 'website_basic',
     name: 'Website',
-    subtitle: 'Free preview first — no card until you approve it',
+    subtitle: 'Free preview first',
     priceMonthlyUSD: 49,
-    priceAnnualUSD: 0,
-    monthlyOnly: true,
+    priceAnnualUSD: 490,
     stripeProductId: 'prod_UVCwbO2cUAURCF',
     stripePriceMonthlyId: 'price_1TjfMNB4nhVx1nmUtSlsXNFW',
     stripePriceAnnualId: null,
@@ -114,25 +123,27 @@ export const TIERS: Record<TierId, Tier> = {
       'Everything in Leads Plus, plus:',
       'Your own website, built for your business',
       'Mobile-friendly, fast, click-to-call',
-      'See a free preview before you pay anything',
+      'Approve your preview and it goes live the same day',
     ],
     expandedFeatures: [],
-    cta: { label: 'See Your Free Preview', mode: 'preview' },
+    cta: { label: 'Start 14-Day Free Trial', mode: 'intake' },
+    annualCta: { label: 'Get Website — $490/yr', mode: 'intake' },
     billingTier: 'website',
-    footnote: 'No contract. Cancel anytime.',
+    footnote: WEBSITE_TRIAL_FOOTNOTE,
+    annualFootnote: WEBSITE_ANNUAL_FOOTNOTE,
     anchored: false,
   },
   website: {
     id: 'website',
     name: 'Website + AI Receptionist',
-    subtitle: 'Free preview first — no card until you approve it',
+    subtitle: 'Free preview first',
     priceMonthlyUSD: 99,
-    priceAnnualUSD: 990,   // annual-v1 (CEO ruling 2026-10-03): $990/yr = 10x monthly ("save 2 months"); the choice is made at approval, after the free preview
+    priceAnnualUSD: 990,
     stripeProductId: 'prod_VMZoJGkrEewful',
     stripePriceMonthlyId: 'price_1ULqfAB4nhVx1nmU1g2yvHjs',
     stripePriceAnnualId: 'price_1UMVBvB4nhVx1nmUr3yDlPtU',
     visibleFeatures: [
-      'Everything in Reviews Plus, plus:',
+      'Everything in Leads Plus, plus:',
       'Custom website built for your business, on your domain',
       'AI chat receptionist that answers visitors and emails you leads',
       'Mobile-friendly, fast, click-to-call',
@@ -140,11 +151,23 @@ export const TIERS: Record<TierId, Tier> = {
       'Small edits included every month',
     ],
     expandedFeatures: [],
-    cta: { label: 'See Your Free Preview', mode: 'preview' },
-    footnote: 'No contract. Cancel anytime.',
+    cta: { label: 'Start 14-Day Free Trial', mode: 'intake' },
+    annualCta: { label: 'Get Website + AI Receptionist — $990/yr', mode: 'intake' },
+    billingTier: 'website_receptionist',
+    footnote: WEBSITE_TRIAL_FOOTNOTE,
+    annualFootnote: WEBSITE_ANNUAL_FOOTNOTE,
     anchored: false,
   },
 };
+
+/** Select the reference directory's cycle-aware card copy. */
+export function ctaForCycle(tier: Tier, yearly: boolean): CTA {
+  return yearly && tier.annualCta ? tier.annualCta : tier.cta;
+}
+
+export function footnoteForCycle(tier: Tier, yearly: boolean): string | undefined {
+  return yearly && tier.annualFootnote ? tier.annualFootnote : tier.footnote;
+}
 
 /** Trial config — single source of truth */
 export const TRIAL = {

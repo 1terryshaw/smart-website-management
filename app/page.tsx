@@ -1,7 +1,11 @@
 import Link from 'next/link'
-import { PRICING_TIERS } from '@/lib/pricing'
+import PricingTableMarketing from '@/components/PricingTableMarketing'
+import { getAgentPricing } from '@/lib/agent-offer'
 
-export default function HomePage() {
+export const revalidate = 60
+
+export default async function HomePage() {
+  const pricing = await getAgentPricing()
   return (
     <>
       {/* ═══════════════ HERO ═══════════════ */}
@@ -121,53 +125,7 @@ export default function HomePage() {
             <p className="text-smw-slate mt-2 max-w-lg">Start free. Upgrade when you&apos;re ready.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {PRICING_TIERS.map((tier) => (
-              <div
-                key={tier.slug}
-                className={`tier-card relative rounded-xl p-5 border ${
-                  tier.highlighted
-                    ? 'border-smw-accent bg-smw-accent/[0.02] ring-1 ring-smw-accent/20'
-                    : 'border-gray-100'
-                }`}
-              >
-                {tier.tag && (
-                  <span className={`absolute -top-2.5 left-4 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                    tier.highlighted ? 'bg-smw-accent text-white' : 'bg-gray-200 text-gray-600'
-                  }`}>
-                    {tier.tag}
-                  </span>
-                )}
-                <div className="mb-4">
-                  <h3 className="font-bold text-lg text-smw-navy">{tier.name}</h3>
-                  <div className="flex items-baseline gap-1 mt-1">
-                    <span className="text-3xl font-bold text-smw-navy">
-                      {tier.monthlyPrice === 0 ? 'Free' : `$${tier.monthlyPrice}`}
-                    </span>
-                    {tier.monthlyPrice > 0 && <span className="text-sm text-smw-slate">/mo</span>}
-                  </div>
-                </div>
-                <ul className="space-y-2 mb-6">
-                  {tier.features.slice(0, 4).map((f) => (
-                    <li key={f} className="flex items-start gap-2">
-                      <svg className="w-4 h-4 mt-0.5 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                      <span className="text-sm text-smw-slate">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/contact"
-                  className={`block text-center text-sm font-semibold py-2.5 rounded-lg transition-colors ${
-                    tier.highlighted
-                      ? 'bg-smw-accent text-white hover:bg-smw-accent-light'
-                      : 'bg-smw-navy text-white hover:bg-smw-dark'
-                  }`}
-                >
-                  {tier.monthlyPrice === 0 ? 'Get Started' : 'Get in Touch'}
-                </Link>
-              </div>
-            ))}
-          </div>
+          <PricingTableMarketing pricing={pricing} showPaths={false} />
 
           <div className="mt-8 text-center">
             <Link

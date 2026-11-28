@@ -1,17 +1,9 @@
-// pricing-version: 2026-05-17-reviews-plus-canonical
-// Marketing-site adaptation of the empire canonical PricingTable.
-// - Data SSOT: lib/pricing-canonical.ts (verbatim copy from the 56 canonical repos;
-//   vestigial Stripe IDs retained as-is — SWM has no self-serve checkout route)
-// - No owner-auth / vertical.config coupling (SWM is the agency marketing site)
-// - CTAs route to SWM's existing funnel (/contact, never /claim or /directory/[slug]?upgrade=true) and CARRY the billing period
-//   (annual-v1): Website $49/$99 -> /contact?plan=…&cycle=…; Leads Plus -> empire-billing /leads-plus (TDL #1359); Business Agent -> the self-serve 7-day no-card trial, ?interval=year when Annual is on.
-// - annual-v1 (CEO ruling 2026-10-03): ONE Monthly/Annual toggle drives EVERY paid card (Reviews Plus $9/$90, Website $99/$990, Business Agent $199/$1,990)
-//   and the "start from any plan" paths; founding $149/mo or $1,490/yr shown per interval from the shared Stripe counter.
+// Brand pricing uses canonical tiers; Website intake lives on /contact.
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import { TIERS, TIER_ORDER } from "@/lib/pricing-canonical";
+import { TIERS, TIER_ORDER, ctaForCycle, footnoteForCycle } from "@/lib/pricing-canonical";
 import { AGENT, START_URL, type AgentPricing } from "@/lib/agent-offer";
 
 // leads-plus-checkout-funnel-fix-v1 (TDL #1359): Leads Plus is self-serve — empire-billing (the one seller) hosts the start page,
@@ -20,6 +12,14 @@ const LEADS_PLUS_START = "https://billing.marketingteaminabox.com/leads-plus";
 
 // SWM brand accent (smw-accent in tailwind.config.ts) — replaces verticalConfig.primaryColor
 const primary = "#2563EB";
+
+/** $199 monthly fair-use allowances (Terry GO t1536u, 4 pages / 12 posts / 1 brief). */
+export const AGENT_FAIR_USE = [
+  "Fair use each month: up to 4 new or updated pages",
+  "Up to 12 social posts drafted for your approval",
+  "Up to 1 research brief",
+  "Inbox replies are drafted; nothing is sent unless you approve it",
+] as const;
 
 const fmt = (n: number) => "$" + n.toLocaleString("en-US");
 
@@ -36,6 +36,7 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               !annual ? "bg-white shadow text-gray-900" : "text-gray-500"
             }`}
+            aria-pressed={!annual}
             onClick={() => setAnnual(false)}
           >
             Monthly
@@ -44,6 +45,7 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               annual ? "bg-white shadow text-gray-900" : "text-gray-500"
             }`}
+            aria-pressed={annual}
             onClick={() => setAnnual(true)}
           >
             Annual <span className="text-green-600 text-xs font-semibold">save 2 months</span>
@@ -56,16 +58,18 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
           const tier = TIERS[id];
           const anchored = tier.anchored;
           const isFree = tier.priceMonthlyUSD === 0;
-          const yearly = annual && tier.priceAnnualUSD > 0 && !tier.monthlyOnly; // leads-plus-fleet-fan-v1: monthly-only cards ignore the toggle
+          const yearly = annual && tier.priceAnnualUSD > 0;
+          const cta = ctaForCycle(tier, yearly);
+          const footnote = footnoteForCycle(tier, yearly);
           const price = yearly ? tier.priceAnnualUSD : tier.priceMonthlyUSD;
           const unit = yearly ? "year" : "month";
           const isExpanded = !!expanded[tier.id];
           // SWM funnel routing: tiers route to the contact/preview form and carry the plan + billing period.
           const cycle = annual ? "annual" : "monthly";
-          // leads-plus-fleet-fan-v1: the $49 Website card asks for the same free preview (plan=website-49); monthly-only cards carry monthly.
+          // Both Website plans retain the selected billing cycle.
           const isLeadsPlus = tier.id === "reviews_plus";
-          const ctaHref = isFree ? "/contact" : isLeadsPlus ? `${LEADS_PLUS_START}?mode=trial&cycle=monthly` : `/contact?plan=${tier.id === "website" ? "website" : "website-49"}&cycle=${tier.monthlyOnly ? "monthly" : cycle}`;
-          const secondaryHref = isLeadsPlus ? `${LEADS_PLUS_START}?mode=direct&cycle=monthly` : ctaHref;
+          const ctaHref = isFree ? "/contact" : isLeadsPlus ? `${LEADS_PLUS_START}?mode=trial&cycle=${cycle}` : `/contact?plan=${tier.id === "website" ? "website" : "website-49"}&cycle=${cycle}`;
+          const secondaryHref = isLeadsPlus ? `${LEADS_PLUS_START}?mode=direct&cycle=${cycle}` : ctaHref;
 
           return (
             <div
@@ -100,7 +104,7 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
                   <span className="text-4xl font-bold">Free</span>
                 ) : (
                   <>
-                    <span className="text-4xl font-bold">${price}</span>
+                    <span className="text-4xl font-bold">{fmt(price)}</span>
                     <span className="text-gray-500">/{unit}</span>
                   </>
                 )}
@@ -139,7 +143,7 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
                   className="mt-8 w-full py-3 rounded-lg text-center font-medium border-2 hover:bg-gray-50 transition-colors"
                   style={{ borderColor: primary, color: primary }}
                 >
-                  {tier.cta.label}
+                  {cta.label}
                 </Link>
               ) : (
                 <div className="mt-8 flex flex-col gap-2">
@@ -148,9 +152,9 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
                     className="w-full py-3 rounded-lg text-white font-medium hover:opacity-90 transition-opacity text-center"
                     style={{ backgroundColor: anchored ? primary : "#374151" }}
                   >
-                    {tier.cta.mode === "direct"
-                      ? `${tier.cta.label} — $${price}/${yearly ? "yr" : "mo"}`
-                      : tier.cta.label}
+                    {cta.mode === "direct"
+                      ? `${cta.label} — $${price}/${yearly ? "yr" : "mo"}`
+                      : cta.label}
                   </Link>
                   {tier.secondaryCta && (
                     <Link
@@ -163,8 +167,8 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
                 </div>
               )}
 
-              {tier.footnote && (
-                <p className="mt-2 text-xs text-center text-gray-500">{tier.footnote}</p>
+              {footnote && (
+                <p className="mt-2 text-xs text-center text-gray-500">{footnote}</p>
               )}
             </div>
           );
@@ -174,14 +178,14 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
 
       {showPaths && (
       <div className="mt-12 max-w-3xl mx-auto" data-testid="ladder">
-        <p className="text-sm font-medium text-center text-gray-600 mb-3">Start the Business Agent directly from any plan:</p>
-        <ul aria-label="Ways to start the Business Agent" className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm font-medium text-center">
+        <p className="text-sm font-medium text-center text-gray-600 mb-3">Start the Business Management Team directly from any plan:</p>
+        <ul aria-label="Ways to start the Business Management Team" className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm font-medium text-center">
           {AGENT.starts.map((step) => (
             <li key={step} className="flex flex-col items-center justify-center rounded-lg px-3 py-3 border bg-white text-gray-700 border-gray-200" data-testid="start-path">
               <span>{step}</span>
               <span aria-hidden="true" className="text-gray-400">↓</span>
               <span className="font-semibold text-white bg-smw-navy rounded px-2 py-1">
-                {annual ? `${fmt(AGENT.annualUSD)}/yr` : fmt(AGENT.monthlyUSD)} Business Agent
+                {annual ? `${fmt(AGENT.annualUSD)}/yr` : fmt(AGENT.monthlyUSD)} Business Management Team
               </span>
             </li>
           ))}
@@ -195,14 +199,16 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
   );
 }
 
-// The Business Agent as a full card in the grid (approved copy; the toggle changes only the price figures and the CTA's billing period).
+// The Business Management Team as a full card in the grid (approved copy; the toggle changes only the price figures and the CTA's billing period).
 function AgentCard({ annual, pricing }: { annual: boolean; pricing: AgentPricing }) {
   const f = pricing?.founding;
   const foundingOpen =
     !!f && (annual ? f.available_year === true : f.available === true) && typeof f.remaining === "number" && f.remaining > 0;
   const price = annual ? AGENT.annualUSD : AGENT.monthlyUSD;
   const unit = annual ? "yr" : "mo";
-  const href = annual ? `${START_URL}?interval=year` : START_URL;
+  const start = new URL(START_URL);
+  if (annual) start.searchParams.set("interval", "year");
+  const href = start.toString();
   return (
     <div
       className="rounded-xl p-8 flex flex-col bg-white relative"
@@ -210,13 +216,14 @@ function AgentCard({ annual, pricing }: { annual: boolean; pricing: AgentPricing
       data-testid="business-agent-card"
     >
       <h3 className="text-xl font-bold">{AGENT.name}</h3>
-      <p className="text-sm text-gray-500 mt-2">No contract. Cancel anytime.</p>
+      <p className="text-sm text-gray-500 mt-2">{AGENT.tagline}</p>
       <div className="mt-3" data-testid="agent-price">
         <span className="text-4xl font-bold">{fmt(price)}</span>
         <span className="text-gray-500">/{annual ? "year" : "month"}</span>
       </div>
+      <p className="mt-2 text-sm text-gray-600" data-testid="agent-price-note">{AGENT.priceNote}</p>
       <ul className="mt-4 space-y-3 flex-1">
-        {AGENT.features.map((t) => (
+        {[...AGENT.features, ...AGENT_FAIR_USE].map((t) => (
           <li key={t} className="flex items-start gap-2 text-sm">
             <span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span>
             <span>{t}</span>

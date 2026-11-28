@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import WebsiteIntakeForm from '@/components/WebsiteIntakeForm'
 import {
   EMPTY_INTAKE,
   FIELD_LABELS,
@@ -67,14 +66,6 @@ export default function ContactPage() {
 
   useEffect(() => {
     loadToken()
-  }, [])
-
-  const [websitePlan, setWebsitePlan] = useState<{ plan: 'website_basic' | 'website' | 'funnel'; annual: boolean } | null>(null)
-  useEffect(() => {
-    const query = new URLSearchParams(window.location.search)
-    if (query.get('plan') === 'website' || query.get('plan') === 'website-49' || query.get('plan') === 'funnel') {
-      setWebsitePlan({ plan: query.get('plan') === 'funnel' ? 'funnel' : query.get('plan') === 'website-49' ? 'website_basic' : 'website', annual: query.get('cycle') === 'annual' })
-    }
   }, [])
 
   async function handleSubmit(e: React.FormEvent) {
@@ -175,8 +166,6 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
-
-      {websitePlan && <WebsiteIntakeForm {...websitePlan} />}
 
       <section id="contact-form" className="bg-smw-off-white bg-grid">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">

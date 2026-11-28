@@ -1,4 +1,4 @@
-// Brand pricing uses canonical tiers; Website intake lives on /contact.
+// Brand pricing uses canonical tiers; Website intake lives on /get-website.
 "use client";
 
 import { useState } from "react";
@@ -64,11 +64,11 @@ export default function PricingTableMarketing({ pricing = null, showPaths = true
           const price = yearly ? tier.priceAnnualUSD : tier.priceMonthlyUSD;
           const unit = yearly ? "year" : "month";
           const isExpanded = !!expanded[tier.id];
-          // SWM funnel routing: tiers route to the contact/preview form and carry the plan + billing period.
+          // Website and Funnel cards carry their billing tier and cycle to the dedicated intake.
           const cycle = annual ? "annual" : "monthly";
           // Website and Funnel plans retain the selected billing cycle.
           const isLeadsPlus = tier.id === "reviews_plus";
-          const ctaHref = isFree ? "/contact" : isLeadsPlus ? `${LEADS_PLUS_START}?mode=trial&cycle=${cycle}` : `/contact?plan=${tier.id === "funnel" ? "funnel" : tier.id === "website" ? "website" : "website-49"}&cycle=${cycle}`;
+          const ctaHref = isFree ? "/contact" : isLeadsPlus ? `${LEADS_PLUS_START}?mode=trial&cycle=${cycle}` : `/get-website?tier=${tier.billingTier}&cycle=${cycle}`;
           const secondaryHref = isLeadsPlus ? `${LEADS_PLUS_START}?mode=direct&cycle=${cycle}` : ctaHref;
 
           return (

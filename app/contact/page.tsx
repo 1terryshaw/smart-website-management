@@ -69,11 +69,11 @@ export default function ContactPage() {
     loadToken()
   }, [])
 
-  const [websitePlan, setWebsitePlan] = useState<{ basic: boolean; annual: boolean } | null>(null)
+  const [websitePlan, setWebsitePlan] = useState<{ plan: 'website_basic' | 'website' | 'funnel'; annual: boolean } | null>(null)
   useEffect(() => {
     const query = new URLSearchParams(window.location.search)
-    if (query.get('plan') === 'website' || query.get('plan') === 'website-49') {
-      setWebsitePlan({ basic: query.get('plan') === 'website-49', annual: query.get('cycle') === 'annual' })
+    if (query.get('plan') === 'website' || query.get('plan') === 'website-49' || query.get('plan') === 'funnel') {
+      setWebsitePlan({ plan: query.get('plan') === 'funnel' ? 'funnel' : query.get('plan') === 'website-49' ? 'website_basic' : 'website', annual: query.get('cycle') === 'annual' })
     }
   }, [])
 

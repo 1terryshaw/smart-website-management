@@ -139,3 +139,147 @@ test('API signs and forwards intake, fails closed on configuration, upstream and
     }
   }
 });
+
+test('Funnel offers both cycles without a Stripe product or trial checkout CTA', () => {
+  const tier = pricing.TIERS.funnel;
+  assert.equal(tier.name, 'Funnel');
+  assert.equal(tier.priceMonthlyUSD, 49);
+  assert.equal(tier.priceAnnualUSD, 490);
+  assert.equal(tier.billingTier, 'funnel');
+  assert.equal(tier.stripeProductId, null);
+  assert.equal(tier.stripePriceMonthlyId, null);
+  assert.equal(tier.stripePriceAnnualId, null);
+  assert.equal(pricing.ctaForCycle(tier, false).label, 'Join the Funnel Start List');
+  assert.equal(pricing.ctaForCycle(tier, true).label, 'Get the Funnel — $490/yr');
+  assert.equal(tier.subtitle, pricing.FUNNEL_STAGED_COPY);
+  assert.match(tier.subtitle, /no card taken and nothing charged until we confirm your start/);
+  assert.deepEqual(pricing.TIER_ORDER, ['verified', 'reviews_plus', 'website_basic', 'funnel', 'website']);
+  assert.equal(pricing.TIERS.website.name, 'Website + Funnel + AI Receptionist');
+  assert.ok(pricing.TIERS.website.visibleFeatures.includes('Funnel landing pages + lead capture included'));
+  assert.equal(pricing.TIERS.website.annualCta.label, 'Get Website + Funnel + AI Receptionist — $990/yr');
+});
+
+test('Funnel captures validated signed claims before returning held and fails closed', async () => {
+  const { NextRequest } = require('next/server');
+  const { POST } = loadTS('app/api/billing-redirect/route.ts');
+  const savedFetch = global.fetch;
+  const envKeys = ['BILLING_VERTICAL_SLUG', 'BILLING_HMAC_SECRET', 'BILLING_SERVICE_URL'];
+  const savedEnv = Object.fromEntries(envKeys.map((key) => [key, process.env[key]]));
+  const secret = Buffer.from('test-start-list-secret').toString('base64');
+  const request = (body, origin = 'https://brand.example') => new NextRequest('https://brand.example/api/billing-redirect', {
+    method: 'POST', headers: { origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const funnel = { ...intake, tier: 'funnel' };
+  let fetched = 0;
+  try {
+    process.env.BILLING_VERTICAL_SLUG = 'brand-test';
+    process.env.BILLING_HMAC_SECRET = secret;
+    process.env.BILLING_SERVICE_URL = 'https://billing.example';
+    for (const cycle of ['monthly', 'annual']) {
+      for (const website of [intake.website, '']) {
+        global.fetch = async (url, options) => {
+          fetched++;
+          assert.equal(url.toString(), 'https://billing.example/api/start-list');
+          assert.equal(options.method, 'POST');
+          assert.equal(options.headers['Content-Type'], 'application/json');
+          assert.equal(options.cache, 'no-store');
+          assert.equal(options.redirect, 'error');
+          assert.ok(options.signal instanceof AbortSignal);
+          const { vertical, token } = JSON.parse(options.body);
+          assert.equal(vertical, 'brand-test');
+          const [header, body, signature] = token.split('.');
+          assert.deepEqual(JSON.parse(Buffer.from(header, 'base64url')), { alg: 'HS256' });
+          assert.equal(signature, createHmac('sha256', Buffer.from(secret, 'base64')).update(`${header}.${body}`).digest('base64url'));
+          const p = payload(token);
+          assert.ok(Math.abs(p.iat - Math.floor(Date.now() / 1000)) <= 1);
+          assert.deepEqual(p, {
+            iss: vertical, aud: 'empire-billing', iat: p.iat, exp: p.iat + 300,
+            vertical, tier: 'funnel', cycle,
+            owner_name: intake.name, owner_email: intake.email, business_name: intake.businessName,
+            ...(website ? { website_url: website } : {}),
+          });
+          return Response.json({ ok: true }); // Includes suppressed duplicates.
+        };
+        const response = await POST(request({ ...funnel, name: ` ${intake.name} `, email: ' JANE@example.com ', cycle, website }));
+        assert.equal(response.status, 200);
+        assert.deepEqual(await response.json(), { state: 'held' });
+        assert.equal(response.headers.get('cache-control'), 'no-store');
+      }
+    }
+    assert.equal(fetched, 4);
+    for (const upstream of [
+      () => Response.json({ error: 'private upstream details' }, { status: 500 }),
+      () => Response.json({ ok: true }, { status: 201 }),
+      () => Response.json({ ok: true }, { status: 202 }),
+      () => { throw new Error('private network details'); },
+    ]) {
+      global.fetch = async () => upstream();
+      const response = await POST(request(funnel));
+      assert.equal(response.status, 502);
+      const data = await response.json();
+      assert.equal(typeof data.error, 'string');
+      assert.equal(data.state, undefined);
+      assert.doesNotMatch(JSON.stringify(data), /held|saved|private|secret|token/);
+    }
+    global.fetch = async () => { throw new Error('Must not fetch invalid requests'); };
+    assert.equal((await POST(request(funnel, 'https://attacker.example'))).status, 403);
+    assert.equal((await POST(request({ ...funnel, email: 'invalid' }))).status, 400);
+    assert.equal((await POST(request({ ...funnel, cycle: 'week' }))).status, 400);
+    for (const key of envKeys) {
+      const value = process.env[key];
+      delete process.env[key];
+      const response = await POST(request(funnel));
+      assert.equal(response.status, 502);
+      assert.equal((await response.json()).state, undefined);
+      process.env[key] = value;
+    }
+    process.env.BILLING_SERVICE_URL = 'http://billing.example';
+    assert.equal((await POST(request(funnel))).status, 502);
+    assert.throws(() => billing.signBillingHandoff(funnel, 'test', secret), /Funnel checkout is held/);
+  } finally {
+    global.fetch = savedFetch;
+    for (const key of envKeys) {
+      if (savedEnv[key] === undefined) delete process.env[key];
+      else process.env[key] = savedEnv[key];
+    }
+  }
+});
+
+test('Funnel form submits the selected cycle and follows held response to the local done page', async () => {
+  const file = resolve(__dirname, '..', 'components/WebsiteIntakeForm.tsx');
+  const module = { exports: {} };
+  const compiled = ts.transpileModule(readFileSync(file, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+  const localRequire = (id) => id === 'react' ? { useState: (initial) => [initial, () => {}] }
+    : id === '@/lib/pricing-canonical' ? pricing : require(id);
+  new Function('require', 'module', 'exports', compiled)(localRequire, module, module.exports);
+  const savedFetch = global.fetch;
+  const savedFormData = global.FormData;
+  const savedWindow = global.window;
+  try {
+    global.FormData = class { get(key) { return intake[key]; } };
+    for (const annual of [false, true]) {
+      let destination;
+      let calls = 0;
+      global.window = { location: { assign: (url) => { destination = url; } } };
+      global.fetch = async (url, options) => {
+        calls++;
+        assert.equal(url, '/api/billing-redirect');
+        assert.equal(options.method, 'POST');
+        assert.deepEqual(JSON.parse(options.body), { ...intake, tier: 'funnel', cycle: annual ? 'annual' : 'monthly' });
+        return Response.json({ state: 'held' });
+      };
+      const tree = module.exports.default({ plan: 'funnel', annual });
+      const form = tree.props.children.find((child) => child.type === 'form');
+      await form.props.onSubmit({ preventDefault() {}, currentTarget: {} });
+      assert.equal(calls, 1);
+      assert.equal(destination, '/get-website/done?state=held');
+    }
+  } finally {
+    global.fetch = savedFetch;
+    global.FormData = savedFormData;
+    if (savedWindow === undefined) delete global.window;
+    else global.window = savedWindow;
+  }
+});

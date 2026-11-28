@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { TIERS, FUNNEL_STAGED_COPY, ctaForCycle, footnoteForCycle } from '@/lib/pricing-canonical';
 
-/** Website and Funnel intake on the existing brand /contact route. No directory record is created. */
+/** Website and Funnel intake on the dedicated /get-website route. No directory record is created. */
 export default function WebsiteIntakeForm({ plan, annual }: { plan: 'website_basic' | 'website' | 'funnel'; annual: boolean }) {
   const tier = TIERS[plan];
   const funnel = plan === 'funnel';

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PricingTableMarketing from '@/components/PricingTableMarketing'
-import { getAgentPricing } from '@/lib/agent-offer'
 
 export const revalidate = 60
 
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 }
 
 export default async function PricingPage() {
-  const pricing = await getAgentPricing()
   return (
     <>
       <section className="bg-smw-navy">
@@ -27,7 +25,7 @@ export default async function PricingPage() {
       {/* Pricing tiers — canonical empire card (lib/pricing-canonical.ts SSOT) */}
       <section className="bg-smw-off-white bg-grid">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          <PricingTableMarketing pricing={pricing} />
+          <PricingTableMarketing />
 
           <div className="mt-10 text-center text-sm text-smw-slate">
             All plans include the full MTB platform. Annual plans save 2 months.

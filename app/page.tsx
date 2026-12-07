@@ -1,11 +1,9 @@
 import Link from 'next/link'
 import PricingTableMarketing from '@/components/PricingTableMarketing'
-import { getAgentPricing } from '@/lib/agent-offer'
 
 export const revalidate = 60
 
 export default async function HomePage() {
-  const pricing = await getAgentPricing()
   return (
     <>
       {/* ═══════════════ HERO ═══════════════ */}
@@ -125,7 +123,7 @@ export default async function HomePage() {
             <p className="text-smw-slate mt-2 max-w-lg">Start free. Upgrade when you&apos;re ready.</p>
           </div>
 
-          <PricingTableMarketing pricing={pricing} showPaths={false} />
+          <PricingTableMarketing />
 
           <div className="mt-8 text-center">
             <Link

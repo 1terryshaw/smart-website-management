@@ -168,9 +168,50 @@ export default function PricingTableMarketing() {
             </div>
           );
         })}
+        <MtiabCard />
       </div>
 
     </div>
   );
 }
 
+// Marketing Team in a Box flagship card: sits in the grid slot the retired
+// Business Management Team card held (Dec 7, 2026 revision). Copy is
+// Terry-approved verbatim; the CTA routes to the Founding 5 offer page on
+// marketingteaminabox.com (absolute URL, this is a different site).
+function MtiabCard() {
+  return (
+    <div
+      className="rounded-xl p-8 flex flex-col bg-white relative"
+      style={{ border: `1.5px solid ${primary}`, boxShadow: "0 10px 25px -5px rgba(0,0,0,0.1)" }}
+      data-testid="mtiab-card"
+    >
+      <h3 className="text-xl font-bold">Marketing Team in a Box</h3>
+      <p className="text-sm text-gray-500 mt-2">Your entire sales &amp; marketing department, done for you, no salesperson to hire or babysit.</p>
+      <div className="mt-3">
+        <span className="text-4xl font-bold">$799</span>
+        <span className="text-gray-500">/month</span>
+      </div>
+      <p className="mt-2 text-sm text-gray-600">30-day money-back guarantee. No free trial.</p>
+      <ul className="mt-4 space-y-3 flex-1">
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Everything in Leads Plus & Website + AI Receptionist, plus:</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>100 local prospects/month researched against your ideal client profile, contacted on your behalf</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Automated follow-ups sent to every prospect and enquiry on schedule, nothing dies in an inbox</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Your vertical wedge: satellite yard mockups & drive-time quote estimator (landscapers) or new-business registry triggers & tax/cleanup snapshots (accountants & bookkeepers)</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Plain-English monthly report: who we contacted, who replied, and what booked, one page, no jargon</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Community playbooks & weekly office hours: winning non-competing campaigns from other cities + 1-business-day async support</span></li>
+      </ul>
+      <p className="mt-3 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-900">
+        Founding 5 offer (5 spots only): $199/mo, locked for life + 30-day money-back guarantee. (Beastmode 300/mo upgrade available at $599/mo for Founding members; $1,199/mo standard.)
+      </p>
+      <a
+        href="https://www.marketingteaminabox.com/founding-5"
+        className="mt-6 w-full px-4 py-3 rounded-lg text-white font-medium leading-snug hover:opacity-90 transition-opacity text-center"
+        style={{ backgroundColor: primary, minHeight: 48 }}
+      >
+        Apply for a Founding 5 Spot
+      </a>
+      <p className="mt-2 text-xs text-center text-gray-500">No contract. Cancel anytime.</p>
+    </div>
+  );
+}

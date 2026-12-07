@@ -195,7 +195,7 @@ function MtiabCard() {
       <p className="mt-2 text-sm text-gray-600">30-day money-back guarantee. No free trial.</p>
       <ul className="mt-4 space-y-3 flex-1">
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Everything in Leads Plus & Website + AI Receptionist, plus:</span></li>
-        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>100 local prospects/month researched against your ideal client profile, contacted on your behalf</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>100 deeply researched local prospects/month: individually vetted decision-makers contacted with custom visual or business-trigger proof (never mass-blast spam)</span></li>
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Automated follow-ups sent to every prospect and enquiry on schedule, nothing dies in an inbox</span></li>
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Your vertical wedge: satellite yard mockups & drive-time quote estimator (landscapers) or new-business registry triggers & tax/cleanup snapshots (accountants & bookkeepers)</span></li>
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Plain-English monthly report: who we contacted, who replied, and what booked, one page, no jargon</span></li>

@@ -8,11 +8,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { TIERS, TIER_ORDER, ctaForCycle, footnoteForCycle } from "@/lib/pricing-canonical";
 
-// leads-plus-checkout-funnel-fix-v1 (TDL #1359): Leads Plus is self-serve — empire-billing (the one seller) hosts the start page,
+// leads-plus-checkout-funnel-fix-v1 (TDL #1359): Leads Plus is self-serve - empire-billing (the one seller) hosts the start page,
 // which sends the owner to their directory's claim/login flow and from there to Stripe Checkout. mode = which card button was used.
 const LEADS_PLUS_START = "https://billing.marketingteaminabox.com/leads-plus";
 
-// SWM brand accent (smw-accent in tailwind.config.ts) — replaces verticalConfig.primaryColor
+// SWM brand accent (smw-accent in tailwind.config.ts) - replaces verticalConfig.primaryColor
 const primary = "#2563EB";
 
 
@@ -148,7 +148,7 @@ export default function PricingTableMarketing() {
                     style={{ backgroundColor: anchored ? primary : "#374151" }}
                   >
                     {cta.mode === "direct"
-                      ? `${cta.label} — $${price}/${yearly ? "yr" : "mo"}`
+                      ? `${cta.label} - $${price}/${yearly ? "yr" : "mo"}`
                       : cta.label}
                   </Link>
                   {tier.secondaryCta && (
@@ -195,9 +195,9 @@ function MtiabCard() {
       <p className="mt-2 text-sm text-gray-600">30-day money-back guarantee. No free trial.</p>
       <ul className="mt-4 space-y-3 flex-1">
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Everything in Leads Plus & Website + AI Receptionist, plus:</span></li>
-        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>100 deeply researched local prospects/month: individually vetted decision-makers contacted with custom visual or business-trigger proof (never mass-blast spam)</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>3+ customized outreach emails sent every day (100/month), individually researched and written for local prospects</span></li>
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Automated follow-ups sent to every prospect and enquiry on schedule, nothing dies in an inbox</span></li>
-        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Your vertical wedge: satellite yard mockups & drive-time quote estimator (landscapers) or new-business registry triggers & tax/cleanup snapshots (accountants & bookkeepers)</span></li>
+        <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Tailored to your trade: measured property ballpark quotes (landscapers) or custom tax, deadline, and cleanup snapshots for new and growing local businesses (accountants and bookkeepers)</span></li>
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Plain-English monthly report: who we contacted, who replied, and what booked, one page, no jargon</span></li>
         <li className="flex items-start gap-2 text-sm"><span className="text-green-500 mt-0.5" aria-hidden="true">&#10003;</span><span>Community playbooks & weekly office hours: winning non-competing campaigns from other cities + 1-business-day async support</span></li>
       </ul>
@@ -209,7 +209,7 @@ function MtiabCard() {
         className="mt-6 w-full px-4 py-3 rounded-lg text-white font-medium leading-snug hover:opacity-90 transition-opacity text-center"
         style={{ backgroundColor: primary, minHeight: 48 }}
       >
-        Apply for a Founding 5 Spot
+        Lock in a Founding 5 Spot
       </a>
       <p className="mt-2 text-xs text-center text-gray-500">No contract. Cancel anytime.</p>
     </div>

@@ -22,7 +22,7 @@ export default async function HomePage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
-              Your marketing team —{' '}
+              Your marketing team,{' '}
               <span className="text-smw-accent">on autopilot.</span>
             </h1>
 
@@ -56,7 +56,7 @@ export default async function HomePage() {
       {/* ═══════════════ STATS ═══════════════ */}
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          {/* Stats — hardcoded (NO build-time Supabase fetch; deploy-storm risk).
+          {/* Stats - hardcoded (NO build-time Supabase fetch; deploy-storm risk).
               stats_updated_at: 2026-07-08
               source: RECON-mtb-swm-hubs-refresh-2026-07-08.md
               refresh cadence: quarterly, manual */}
@@ -100,7 +100,7 @@ export default async function HomePage() {
                 <svg className="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
               </div>
               <h3 className="font-bold text-lg text-smw-navy mb-2">Marketing Automation</h3>
-              <p className="text-sm text-smw-slate">CRM, speed-to-lead, review requests, review responses, and nurture sequences — all automated.</p>
+              <p className="text-sm text-smw-slate">CRM, speed-to-lead, review requests, review responses, and nurture sequences, all automated.</p>
             </div>
 
             <div className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all">
@@ -154,7 +154,7 @@ export default async function HomePage() {
                 <span className="text-xs font-medium text-smw-accent bg-smw-accent/10 px-2 py-0.5 rounded">Growth Plan</span>
                 <span className="text-xs text-smw-slate">El Salvador</span>
               </div>
-              <h3 className="font-bold text-lg text-smw-navy mb-2">Casa Can — Centro Canino</h3>
+              <h3 className="font-bold text-lg text-smw-navy mb-2">Casa Can - Centro Canino</h3>
               <p className="text-sm text-smw-slate mb-3">From zero digital presence to fully automated lead pipeline. AskAboutMyDog.com integration driving qualified leads.</p>
               <span className="text-sm font-medium text-smw-accent group-hover:underline">Read case study &rarr;</span>
             </Link>

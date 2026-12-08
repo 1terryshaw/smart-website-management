@@ -4,7 +4,7 @@ import PricingTableMarketing from '@/components/PricingTableMarketing'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Pricing — Smart Website Management',
+  title: 'Pricing - Smart Website Management',
   description: 'Simple, transparent pricing for small service businesses. Free to start, paid plans from $19/mo. Lead forwarding, custom website, CRM, and lead generation included.',
   alternates: { canonical: 'https://www.smartwebsitemanagement.ca/pricing' },
 }
@@ -22,7 +22,7 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      {/* Pricing tiers — canonical empire card (lib/pricing-canonical.ts SSOT) */}
+      {/* Pricing tiers - canonical empire card (lib/pricing-canonical.ts SSOT) */}
       <section className="bg-smw-off-white bg-grid">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <PricingTableMarketing />

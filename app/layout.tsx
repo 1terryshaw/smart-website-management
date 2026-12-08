@@ -4,7 +4,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Smart Website Management — Marketing agency for small service businesses',
+  title: 'Smart Website Management - Marketing agency for small service businesses',
   description: 'Done-for-you websites, CRM, and lead generation for small service businesses. Powered by the Marketing Team in a Box platform.',
   icons: { icon: '/favicon.svg' },
   metadataBase: new URL('https://www.smartwebsitemanagement.ca'),

@@ -1,5 +1,5 @@
 // pricing-version: 2026-05-17-reviews-plus-canonical
-// CANONICAL PRICING — single source of truth
+// CANONICAL PRICING - single source of truth
 // All directory pricing pages, UpgradeModal, and Stripe checkout flows import from here.
 // DO NOT hardcode prices, tier names, or feature lists elsewhere.
 
@@ -39,7 +39,7 @@ export interface Tier {
   annualFootnote?: string;
   /** Visually anchored on the card grid */
   anchored: boolean;
-  /** Price is monthly only — no annual price; the annual toggle does not apply. */
+  /** Price is monthly only - no annual price; the annual toggle does not apply. */
   monthlyOnly?: boolean;
   /** Small print under the CTA. */
   footnote?: string;
@@ -48,21 +48,21 @@ export interface Tier {
 }
 
 export const WEBSITE_TRIAL_FOOTNOTE =
-  'Free preview first — 14-day free trial, card required, no charge until day 14. Approve your preview and it goes live the same day. No contract. Cancel anytime.';
+  'Free preview first, 14-day free trial, card required, no charge until day 14. Approve your preview and it goes live the same day. No contract. Cancel anytime.';
 
 export const WEBSITE_ANNUAL_FOOTNOTE =
-  'One payment — no trial. Free preview first: approve it and it goes live the same day. No contract. Cancel anytime.';
+  'One payment, no trial. Free preview first: approve it and it goes live the same day. No contract. Cancel anytime.';
 
 export const FUNNEL_STAGED_COPY =
-  'Already have a website you like? We build the funnel that feeds it. Join the start list today — no card taken and nothing charged until we confirm your start; when checkout opens it runs on the same terms: 14-day free trial, card required, live on approval.';
+  'Already have a website you like? We build the funnel that feeds it. Join the start list today, no card taken and nothing charged until we confirm your start; when checkout opens it runs on the same terms: 14-day free trial, card required, live on approval.';
 
 export const TIERS: Record<TierId, Tier> = {
-  // leads-plus-fleet-fan-v1 (card spec, CEO R9): the Free card carries NO inquiry form — customers contact
+  // leads-plus-fleet-fan-v1 (card spec, CEO R9): the Free card carries NO inquiry form - customers contact
   // the business directly. Free and unclaimed listings never get a form.
   verified: {
     id: 'verified',
     name: 'Free',
-    subtitle: 'Free forever — no credit card',
+    subtitle: 'Free forever - no credit card',
     priceMonthlyUSD: 0,
     priceAnnualUSD: 0,
     stripeProductId: null,
@@ -81,7 +81,7 @@ export const TIERS: Record<TierId, Tier> = {
     anchored: false,
   },
   // R11 GO (leads-plus-canary-v1, CEO 2026-10-09): every surface that started a NEW $9 Reviews Plus checkout now
-  // offers Leads Plus $19 USD/mo instead (id stays 'reviews_plus' — the listing tier slug Leads Plus is stored as;
+  // offers Leads Plus $19 USD/mo instead (id stays 'reviews_plus' - the listing tier slug Leads Plus is stored as;
   // /api/billing-redirect turns a new reviews_plus checkout into the leads_plus handoff). Same 30-day trial and
   // "Skip trial, pay now" as Reviews Plus. Annual is $190 (10x monthly). Existing $9 subs are untouched.
   reviews_plus: {
@@ -95,8 +95,8 @@ export const TIERS: Record<TierId, Tier> = {
     stripePriceAnnualId: null,
     visibleFeatures: [
       'Customers send you inquiries straight from your listing page',
-      'Every inquiry emailed to you instantly — reply from your inbox',
-      'Your page content drafted from your listing — you approve every word',
+      'Every inquiry emailed to you instantly, reply from your inbox',
+      'Your page content drafted from your listing, you approve every word',
       'Leads Plus included: top Google reviews + "Featured" badge',
       'Up to 10 photos + hero cover image',
       'Leads inbox + button-tap counts in your dashboard',
@@ -109,7 +109,7 @@ export const TIERS: Record<TierId, Tier> = {
     // S176 / t1540u: restore the pre-S169 Leads Plus CTA (30-day trial + skip-trial direct).
     // Stripe product and price IDs unchanged. $199 7-day trial / fair-use are unchanged.
     cta: { label: 'Start 30-Day Free Trial', mode: 'trial' },
-    secondaryCta: { label: 'Skip trial, pay now — $19/mo', mode: 'direct' },
+    secondaryCta: { label: 'Skip trial, pay now - $19/mo', mode: 'direct' },
     anchored: true,
   },
   // Website intake precedes the billing trial path on both Website cards.
@@ -130,7 +130,7 @@ export const TIERS: Record<TierId, Tier> = {
     ],
     expandedFeatures: [],
     cta: { label: 'Start 14-Day Free Trial', mode: 'intake' },
-    annualCta: { label: 'Get Website — $490/yr', mode: 'intake' },
+    annualCta: { label: 'Get Website - $490/yr', mode: 'intake' },
     billingTier: 'website',
     footnote: WEBSITE_TRIAL_FOOTNOTE,
     annualFootnote: WEBSITE_ANNUAL_FOOTNOTE,
@@ -153,14 +153,14 @@ export const TIERS: Record<TierId, Tier> = {
     ],
     expandedFeatures: [],
     cta: { label: 'Join the Funnel Start List', mode: 'intake' },
-    annualCta: { label: 'Get the Funnel — $490/yr', mode: 'intake' },
+    annualCta: { label: 'Get the Funnel - $490/yr', mode: 'intake' },
     billingTier: 'funnel',
     anchored: false,
   },
   website: {
     id: 'website',
     name: 'Website + Funnel + AI Receptionist',
-    subtitle: 'The upgrade — your website, funnel and AI receptionist',
+    subtitle: 'The upgrade - your website, funnel and AI receptionist',
     priceMonthlyUSD: 99,
     priceAnnualUSD: 990,
     stripeProductId: 'prod_VMZoJGkrEewful',
@@ -177,7 +177,7 @@ export const TIERS: Record<TierId, Tier> = {
     ],
     expandedFeatures: [],
     cta: { label: 'Start 14-Day Free Trial', mode: 'intake' },
-    annualCta: { label: 'Get Website + Funnel + AI Receptionist — $990/yr', mode: 'intake' },
+    annualCta: { label: 'Get Website + Funnel + AI Receptionist - $990/yr', mode: 'intake' },
     billingTier: 'website_receptionist',
     footnote: WEBSITE_TRIAL_FOOTNOTE,
     annualFootnote: WEBSITE_ANNUAL_FOOTNOTE,
@@ -194,7 +194,7 @@ export function footnoteForCycle(tier: Tier, yearly: boolean): string | undefine
   return yearly && tier.annualFootnote ? tier.annualFootnote : tier.footnote;
 }
 
-/** Trial config — single source of truth */
+/** Trial config - single source of truth */
 export const TRIAL = {
   days: 30,
   /** Single notification day relative to trial end (one day before billing) */
@@ -205,7 +205,7 @@ export const TRIAL = {
 export const TIER_ORDER: TierId[] = ['verified', 'reviews_plus', 'website_basic', 'funnel', 'website'];
 
 /**
- * Legacy Growth price IDs — the Growth tier was removed per #596 (2026-06-18).
+ * Legacy Growth price IDs - the Growth tier was removed per #596 (2026-06-18).
  * Resolve them explicitly to undefined so any stale handoff token degrades
  * gracefully. empire-billing's reverse map is the primary handler; this is a
  * layered defense.

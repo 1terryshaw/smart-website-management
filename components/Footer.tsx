@@ -84,20 +84,20 @@ export default function Footer() {
           {/* Company */}
           <div>
             <h4 className="text-white font-semibold text-sm mb-3 uppercase tracking-wider">Company</h4>
-            <Link href="/services" className="block text-sm hover:text-white transition-colors py-1">Services</Link>
-            <Link href="/pricing" className="block text-sm hover:text-white transition-colors py-1">Pricing</Link>
-            <Link href="/case-studies" className="block text-sm hover:text-white transition-colors py-1">Case Studies</Link>
-            <Link href="/about" className="block text-sm hover:text-white transition-colors py-1">About</Link>
-            <Link href="/contact" className="block text-sm hover:text-white transition-colors py-1">Contact us</Link>
+            <Link prefetch={false} href="/services" className="block text-sm hover:text-white transition-colors py-1">Services</Link>
+            <Link prefetch={false} href="/pricing" className="block text-sm hover:text-white transition-colors py-1">Pricing</Link>
+            <Link prefetch={false} href="/case-studies" className="block text-sm hover:text-white transition-colors py-1">Case Studies</Link>
+            <Link prefetch={false} href="/about" className="block text-sm hover:text-white transition-colors py-1">About</Link>
+            <Link prefetch={false} href="/contact" className="block text-sm hover:text-white transition-colors py-1">Contact us</Link>
           </div>
         </div>
 
         <div className="border-t border-white/5 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs">&copy; {new Date().getFullYear()} Smart Website Management. All rights reserved.</p>
           <div className="flex items-center gap-3 text-xs">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link prefetch={false} href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
             <span aria-hidden="true">·</span>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link prefetch={false} href="/terms" className="hover:text-white transition-colors">Terms</Link>
             <span aria-hidden="true">·</span>
             <a
               href="https://www.marketingteaminabox.com"

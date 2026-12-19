@@ -133,7 +133,7 @@ export default function PricingTableMarketing() {
 
               {/* CTA block */}
               {isFree ? (
-                <Link
+                <Link prefetch={false}
                   href={ctaHref}
                   className="mt-8 w-full py-3 rounded-lg text-center font-medium border-2 hover:bg-gray-50 transition-colors"
                   style={{ borderColor: primary, color: primary }}
@@ -142,7 +142,7 @@ export default function PricingTableMarketing() {
                 </Link>
               ) : (
                 <div className="mt-8 flex flex-col gap-2">
-                  <Link
+                  <Link prefetch={false}
                     href={ctaHref}
                     className="w-full py-3 rounded-lg text-white font-medium hover:opacity-90 transition-opacity text-center"
                     style={{ backgroundColor: anchored ? primary : "#374151" }}
@@ -152,7 +152,7 @@ export default function PricingTableMarketing() {
                       : cta.label}
                   </Link>
                   {tier.secondaryCta && (
-                    <Link
+                    <Link prefetch={false}
                       href={secondaryHref}
                       className="w-full text-center text-xs font-medium text-gray-500 underline hover:text-gray-700"
                     >

@@ -18,7 +18,7 @@ export default function Navigation() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link prefetch={false} href="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-smw-accent flex items-center justify-center">
               <span className="text-white font-bold text-sm">S</span>
             </div>
@@ -31,7 +31,7 @@ export default function Navigation() {
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 className="text-sm text-gray-300 hover:text-white px-3 py-2 rounded transition-colors"
@@ -39,7 +39,7 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <Link
+            <Link prefetch={false}
               href="/contact"
               className="ml-3 text-sm font-medium text-white bg-smw-accent hover:bg-smw-accent-light px-4 py-2 rounded transition-colors"
             >
@@ -69,7 +69,7 @@ export default function Navigation() {
         {mobileOpen && (
           <div className="md:hidden pb-4 border-t border-white/5 mt-2 pt-3">
             {NAV_LINKS.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
@@ -78,7 +78,7 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <Link
+            <Link prefetch={false}
               href="/contact"
               onClick={() => setMobileOpen(false)}
               className="block text-sm font-medium text-white bg-smw-accent hover:bg-smw-accent-light px-3 py-2.5 rounded mt-2 text-center transition-colors"

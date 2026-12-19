@@ -32,14 +32,14 @@ export default async function HomePage() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 bg-white text-smw-navy font-semibold px-6 py-3.5 rounded-lg hover:bg-gray-100 transition-colors text-sm"
               >
                 Get in Touch
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/pricing"
                 className="inline-flex items-center justify-center gap-2 bg-smw-accent text-white font-semibold px-6 py-3.5 rounded-lg hover:bg-smw-accent-light transition-colors text-sm"
               >
@@ -126,7 +126,7 @@ export default async function HomePage() {
           <PricingTableMarketing />
 
           <div className="mt-8 text-center">
-            <Link
+            <Link prefetch={false}
               href="/pricing"
               className="text-sm font-medium text-smw-accent hover:text-smw-accent-light transition-colors"
             >
@@ -146,7 +146,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* Casa Can */}
-            <Link
+            <Link prefetch={false}
               href="/case-studies#casa-can"
               className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all"
             >
@@ -190,7 +190,7 @@ export default async function HomePage() {
               Operating between Toronto and El Salvador, Smart Website Management is the agency arm of the
               Marketing Team in a Box network. 60+ sites built. 73 verticals in the network. 11M+ pros in the network.
             </p>
-            <Link
+            <Link prefetch={false}
               href="/contact"
               className="inline-flex items-center gap-2 bg-white text-smw-navy font-semibold px-6 py-3.5 rounded-lg hover:bg-gray-100 transition-colors text-sm"
             >

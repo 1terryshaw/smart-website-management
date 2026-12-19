@@ -98,7 +98,7 @@ export default function CaseStudiesPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
           <h2 className="text-2xl font-bold text-smw-navy mb-4">Want results like these?</h2>
           <p className="text-smw-slate mb-6 max-w-md mx-auto">Get in touch and we&apos;ll show you exactly how we can help your business grow.</p>
-          <Link
+          <Link prefetch={false}
             href="/contact"
             className="inline-flex items-center gap-2 bg-smw-accent text-white font-semibold px-6 py-3.5 rounded-lg hover:bg-smw-accent-light transition-colors text-sm"
           >

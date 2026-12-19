@@ -34,7 +34,7 @@ export default function GoogleBusinessProfileGuide() {
         <li>Open Google Maps and search your business name plus your city.</li>
         <li>Check that the address, phone number and photos belong to your business.</li>
         <li>Open the profile, choose Share, then Copy link.</li>
-        <li>Save the link. You can include it in our <Link href="/contact#contact-form" className="text-smw-accent underline">contact form</Link> so we can match your website preview to the right business.</li>
+        <li>Save the link. You can include it in our <Link prefetch={false} href="/contact#contact-form" className="text-smw-accent underline">contact form</Link> so we can match your website preview to the right business.</li>
       </ol>
       <p className="mt-3">If you cannot find or manage your profile, follow the find-and-claim walkthrough below before creating anything new.</p>
 

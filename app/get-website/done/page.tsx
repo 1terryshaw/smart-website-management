@@ -20,7 +20,7 @@ export default function WebsiteCheckoutReturn({ searchParams }: { searchParams: 
           <p className="mt-4">If you cancelled checkout, you can return to pricing and choose your plan again.</p>
         </>
       )}
-      <Link href="/pricing" className="mt-6 inline-block text-smw-accent underline">Return to pricing</Link>
+      <Link prefetch={false} href="/pricing" className="mt-6 inline-block text-smw-accent underline">Return to pricing</Link>
     </section>
   );
 }

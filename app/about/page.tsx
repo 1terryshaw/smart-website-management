@@ -97,7 +97,7 @@ export default function AboutPage() {
       <section className="bg-smw-navy">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
           <h2 className="text-2xl font-bold text-white mb-4">Let&apos;s build something together.</h2>
-          <Link
+          <Link prefetch={false}
             href="/contact"
             className="inline-flex items-center gap-2 bg-white text-smw-navy font-semibold px-6 py-3.5 rounded-lg hover:bg-gray-100 transition-colors text-sm"
           >

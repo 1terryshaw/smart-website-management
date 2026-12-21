@@ -3,7 +3,7 @@ import PricingTableMarketing from '@/components/PricingTableMarketing'
 
 export const revalidate = 60
 
-export default async function HomePage() {
+export default function HomePage() {
   return (
     <>
       {/* ═══════════════ HERO ═══════════════ */}
@@ -92,7 +92,7 @@ export default async function HomePage() {
                 <svg className="w-6 h-6 text-smw-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               </div>
               <h3 className="font-bold text-lg text-smw-navy mb-2">Website Design & Build</h3>
-              <p className="text-sm text-smw-slate">Custom sites, mobile-optimized, launched in 7&ndash;10 days. SEO-ready from day one.</p>
+              <p className="text-sm text-smw-slate">Custom sites, mobile-optimized, launched in 7 to 10 days. SEO-ready from day one.</p>
             </div>
 
             <div className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all">
@@ -120,7 +120,7 @@ export default async function HomePage() {
           <div className="mb-8">
             <span className="text-xs font-semibold uppercase tracking-widest text-smw-accent">Pricing</span>
             <h2 className="text-2xl sm:text-3xl font-bold text-smw-navy mt-2">Simple, transparent pricing.</h2>
-            <p className="text-smw-slate mt-2 max-w-lg">Start free. Upgrade when you&apos;re ready.</p>
+            <p className="text-smw-slate mt-2 max-w-lg">Start free. Claim your listing, then upgrade from your dashboard when you are ready.</p>
           </div>
 
           <PricingTableMarketing />
@@ -151,7 +151,7 @@ export default async function HomePage() {
               className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-medium text-smw-accent bg-smw-accent/10 px-2 py-0.5 rounded">Growth Plan</span>
+                <span className="text-xs font-medium text-smw-accent bg-smw-accent/10 px-2 py-0.5 rounded">CRM Setup</span>
                 <span className="text-xs text-smw-slate">El Salvador</span>
               </div>
               <h3 className="font-bold text-lg text-smw-navy mb-2">Casa Can - Centro Canino</h3>

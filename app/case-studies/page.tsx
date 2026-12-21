@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Case Studies — Smart Website Management',
+  title: 'Case Studies - Smart Website Management',
   description: 'Real results for real businesses. See how SMW helped Casa Can and K59 Surf Resort grow with done-for-you marketing.',
   alternates: { canonical: 'https://www.smartwebsitemanagement.ca/case-studies' },
 }
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 const CASE_STUDIES = [
   {
     id: 'casa-can',
-    name: 'Casa Can — Centro Canino',
+    name: 'Casa Can - Centro Canino',
     location: 'Huizucar, El Salvador',
-    tier: 'Growth ($97/mo + website build)',
+    tier: 'Website and lead generation project',
     challenge: 'Zero digital presence. No website, no CRM, no lead pipeline. Relying entirely on word-of-mouth referrals.',
     solution: 'Built a custom website, set up CRM with lead pipeline, integrated AskAboutMyDog.com for AI-powered lead generation, and automated review request sequences.',
     result: 'From zero digital presence to fully automated lead pipeline. Leads now flow in from AskAboutMyDog.com and Google, captured automatically in the CRM.',
-    tags: ['Growth Plan', 'AI Lead Gen', 'Website Build'],
+    tags: ['CRM Setup', 'AI Lead Gen', 'Website Build'],
     color: 'smw-accent',
   },
   {

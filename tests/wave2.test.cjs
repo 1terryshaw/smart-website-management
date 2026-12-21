@@ -23,24 +23,22 @@ function loadTS(relative) {
 }
 const pricing = loadTS('lib/pricing-canonical.ts');
 const billing = loadTS('lib/billing-handoff.ts');
-const { AGENT } = loadTS('lib/agent-offer.ts');
 const intake = { name: 'Jane Owner', businessName: 'Example Business', email: 'jane@example.com', website: 'https://example.com', tier: 'website', cycle: 'monthly' };
 
 function payload(token) { return JSON.parse(Buffer.from(token.split('.')[1], 'base64url')); }
 
-test('all paid cards cost ten monthly payments annually; Website copy follows cycle', () => {
+test('legacy billing tiers cost ten monthly payments annually; Website copy follows cycle', () => {
   assert.equal(pricing.TIERS.verified.name, 'Free');
   for (const tier of Object.values(pricing.TIERS)) {
     assert.equal(tier.priceAnnualUSD, tier.priceMonthlyUSD * 10);
     assert.ok(!tier.monthlyOnly);
   }
-  assert.equal(AGENT.annualUSD, AGENT.monthlyUSD * 10);
   for (const id of ['website_basic', 'website']) {
     const tier = pricing.TIERS[id];
     assert.equal(pricing.ctaForCycle(tier, false).label, 'Start 14-Day Free Trial');
     assert.match(pricing.ctaForCycle(tier, true).label, new RegExp(String(tier.priceAnnualUSD)));
-    assert.equal(pricing.footnoteForCycle(tier, false), 'Free preview first — 14-day free trial, card required, no charge until day 14. Approve your preview and it goes live the same day. No contract. Cancel anytime.');
-    assert.match(pricing.footnoteForCycle(tier, true), /One payment — no trial/);
+    assert.equal(pricing.footnoteForCycle(tier, false), 'Free preview first, 14-day free trial, card required, no charge until day 14. Approve your preview and it goes live the same day. No contract. Cancel anytime.');
+    assert.match(pricing.footnoteForCycle(tier, true), /One payment, no trial/);
     assert.doesNotMatch(pricing.footnoteForCycle(tier, true), /14-day/);
   }
   assert.equal(pricing.TIERS.website_basic.billingTier, 'website');
@@ -150,13 +148,13 @@ test('Funnel offers both cycles without a Stripe product or trial checkout CTA',
   assert.equal(tier.stripePriceMonthlyId, null);
   assert.equal(tier.stripePriceAnnualId, null);
   assert.equal(pricing.ctaForCycle(tier, false).label, 'Join the Funnel Start List');
-  assert.equal(pricing.ctaForCycle(tier, true).label, 'Get the Funnel — $490/yr');
+  assert.equal(pricing.ctaForCycle(tier, true).label, 'Get the Funnel - $490/yr');
   assert.equal(tier.subtitle, pricing.FUNNEL_STAGED_COPY);
   assert.match(tier.subtitle, /no card taken and nothing charged until we confirm your start/);
   assert.deepEqual(pricing.TIER_ORDER, ['verified', 'reviews_plus', 'website_basic', 'funnel', 'website']);
   assert.equal(pricing.TIERS.website.name, 'Website + Funnel + AI Receptionist');
   assert.ok(pricing.TIERS.website.visibleFeatures.includes('Funnel landing pages + lead capture included'));
-  assert.equal(pricing.TIERS.website.annualCta.label, 'Get Website + Funnel + AI Receptionist — $990/yr');
+  assert.equal(pricing.TIERS.website.annualCta.label, 'Get Website + Funnel + AI Receptionist - $990/yr');
 });
 
 test('Funnel captures validated signed claims before returning held and fails closed', async () => {

@@ -6,20 +6,20 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const ts = require('typescript');
 
-// Render the actual components with the pricing toggle in either state.
-function loadComponent(relative, annual = false) {
+// Render the actual components with the installed compiler.
+function loadComponent(relative) {
   const file = resolve(__dirname, '..', relative);
   const module = { exports: {} };
   const localRequire = (id) => {
     if (id === 'react') return {
       ...React,
-      useState: (initial) => [typeof initial === 'boolean' ? annual : initial, () => {}],
+      useState: (initial) => [initial, () => {}],
       useEffect: () => {},
     };
-    if (id === 'next/link') return ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children);
+    if (id === 'next/link') return ({ href, children, prefetch, ...props }) => React.createElement('a', { href, ...props }, children);
     if (id.startsWith('@/')) {
       const path = id.slice(2);
-      return loadComponent(existsSync(resolve(__dirname, '..', `${path}.tsx`)) ? `${path}.tsx` : `${path}.ts`, annual);
+      return loadComponent(existsSync(resolve(__dirname, '..', `${path}.tsx`)) ? `${path}.tsx` : `${path}.ts`);
     }
     return require(id);
   };
@@ -30,41 +30,55 @@ function loadComponent(relative, annual = false) {
   return module.exports;
 }
 
-const tiers = [
-  ['website', 'Website', 49],
-  ['website_receptionist', 'Website + Funnel + AI Receptionist', 99],
-  ['funnel', 'Funnel', 49],
+const expectedCards = [
+  ['Free', '$0'],
+  ['Sales Team', '$49'],
+  ['Sales Team + Agentic Growth Engine', '$199'],
 ];
 
-test('dedicated intake preserves each plan heading, summary, and cycle', () => {
-  for (const annual of [false, true]) {
-    const Page = loadComponent('app/get-website/page.tsx', annual).default;
-    for (const [tier, name, price] of tiers) {
-      const html = renderToStaticMarkup(React.createElement(Page, { searchParams: { tier, cycle: annual ? 'annual' : 'monthly' } }));
-      assert.ok(html.includes(`${name} — $${annual ? price * 10 : price}/${annual ? 'year' : 'month'}`));
-      assert.equal((html.match(/<form\b/g) || []).length, 1);
-      assert.match(html, /name="businessName"/);
-      assert.ok(html.includes(tier === 'funnel' ? 'no card taken and nothing charged' : annual ? 'One payment — no trial' : '14-day free trial'));
-    }
-  }
-  const Page = loadComponent('app/get-website/page.tsx').default;
-  for (const searchParams of [{}, { tier: 'unknown', cycle: 'week' }, { tier: ['website', 'funnel'], cycle: ['monthly', 'annual'] }]) {
-    assert.ok(renderToStaticMarkup(React.createElement(Page, { searchParams })).includes('Website — $49/month'));
+function checkOffer(html) {
+  const cards = [...html.matchAll(/<article[^>]+data-pricing-card="[^"]+"[^>]*>(.*?)<\/article>/gs)];
+  assert.equal(cards.length, expectedCards.length);
+  cards.forEach(([, card], i) => {
+    const [name, price] = expectedCards[i];
+    assert.equal(card.match(/<h3[^>]*>(.*?)<\/h3>/)[1], name);
+    assert.ok(card.includes(`${price}</span>/month`));
+    assert.equal(card.includes('7-day free trial included.'), i > 0);
+    assert.match(card, /href="\/contact"[^>]*>Claim Your Free Listing<\/a>/);
+  });
+  for (const text of [
+    'Start free. Claim your listing, then upgrade from your dashboard when you are ready.',
+    'CA$49 or CA$199 plus HST', 'US$49 or US$199 with no HST', '£49 or £199 plus VAT',
+    'A card is required up front.',
+  ]) assert.ok(html.includes(text), text);
+  assert.doesNotMatch(html, /Leads Plus|Reviews Plus|\$(?:19|99|97)\b|\$(?:190|490|990)\b|14-day|30-day|Prices are USD|Opening by request|AI Receptionist|[\u2013\u2014]/i);
+}
+
+test('pricing and homepage render only the current claim-first cards', () => {
+  for (const path of ['app/pricing/page.tsx', 'app/page.tsx']) {
+    const page = loadComponent(path);
+    checkOffer(renderToStaticMarkup(React.createElement(page.default)));
+    assert.doesNotMatch(JSON.stringify(page.metadata || {}), /\$19\b|\$99\b|Leads Plus|Reviews Plus/i);
   }
 });
 
-test('shared homepage and pricing grid sends every Website and Funnel CTA to dedicated intake for both cycles', () => {
-  for (const annual of [false, true]) {
-    const Table = loadComponent('components/PricingTableMarketing.tsx', annual).default;
-    for (const showPaths of [false, true]) {
-      const html = renderToStaticMarkup(React.createElement(Table, { showPaths }));
-      assert.doesNotMatch(html, /\/contact\?plan/);
-      for (const [tier] of tiers) {
-        assert.ok(html.includes(`href="/get-website?tier=${tier}&amp;cycle=${annual ? 'annual' : 'monthly'}"`));
-      }
-      assert.match(html, /href="\/contact"/);
+test('old website and funnel links show current plans without starting checkout', () => {
+  const Page = loadComponent('app/get-website/page.tsx').default;
+  for (const tier of [undefined, 'website', 'website_receptionist', 'funnel', 'unknown']) {
+    for (const cycle of ['monthly', 'annual']) {
+      const html = renderToStaticMarkup(React.createElement(Page, { searchParams: { tier, cycle } }));
+      checkOffer(html);
+      assert.doesNotMatch(html, /<form\b|billing-redirect/);
     }
   }
+});
+
+test('held confirmations keep the start list status without quoting retired terms', () => {
+  const Page = loadComponent('app/get-website/done/page.tsx').default;
+  const html = renderToStaticMarkup(React.createElement(Page, { searchParams: { state: 'held' } }));
+  assert.match(html, /You are on the Funnel start list/);
+  assert.match(html, /7-day free trial/);
+  assert.doesNotMatch(html, /14-day|\$49/);
 });
 
 test('contact retains its detailed form and ignores stale plan parameters', () => {

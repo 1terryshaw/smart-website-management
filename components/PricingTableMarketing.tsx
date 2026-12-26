@@ -50,7 +50,7 @@ const plans: Plan[] = [
   },
   {
     id: 'agentic-growth-engine',
-    name: 'Sales Team + Agentic Growth Engine',
+    name: 'Sales Team + Agentic Workforce',
     price: 199,
     cta: TRIAL_CTA,
     features: [

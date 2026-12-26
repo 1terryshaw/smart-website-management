@@ -5,7 +5,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Pricing - Smart Website Management',
-  description: 'Claim your free listing. Upgrade from your dashboard to Sales Team for $49/month or Sales Team + Agentic Growth Engine for $199/month.',
+  description: 'Claim your free listing. Upgrade from your dashboard to Sales Team for $49/month or Sales Team + Agentic Workforce for $199/month.',
   alternates: { canonical: 'https://www.smartwebsitemanagement.ca/pricing' },
 }
 

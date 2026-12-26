@@ -17,11 +17,11 @@ const plans = [
     name: 'Sales Team',
     price: 49,
     features: [
-      'Everything in Free',
-      'A custom website or landing page funnel for your business',
-      '1 researched opportunity every day',
-      'Up to 5 active follow-ups at a time',
-      'Review, edit and approve every message before it goes out',
+      'Speed-optimized website upgrade (or single-offer funnel)',
+      'One researched local prospect a day, and an outreach email that names their problem and offers the fix',
+      'Up to 5 active follow-ups',
+      'You see, edit and approve every message before it goes out',
+      'Review requests and replies, lead capture and follow-up, run for you',
     ],
   },
   {
@@ -29,11 +29,11 @@ const plans = [
     name: 'Sales Team + Agentic Growth Engine',
     price: 199,
     features: [
-      'Everything in Sales Team',
-      'Specialized AI agents research 3 opportunities every day',
-      'Agents handle outreach on your behalf with your approval',
-      'Up to 100 active follow-ups at a time',
-      'Track your sales pipeline and return on investment',
+      'Everything in Sales Team, built for high-speed scale',
+      'Three researched prospects a day, and agents who handle outreach and replies with your approval',
+      'Up to 100 active follow-ups',
+      'You see, edit and approve every message before it goes out',
+      'Review requests and replies, lead capture and follow-up, run for you',
     ],
   },
 ]
@@ -77,7 +77,7 @@ export default function PricingTableMarketing() {
       </section>
       <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-gray-600">
         Monthly prices depend on your country. In Canada, pay CA$49 or CA$199 plus HST.
-        In the US, pay US$49 or US$199 with no HST. In the UK, pay £49 or £199 plus VAT.
+        In the US, pay US$49 or US$199 with no HST. In the UK, pay US$49 or US$199.
         Claim your free listing first, then upgrade from your dashboard. Paid plans start
         with a 7-day free trial. A card is required up front. Outreach starts only with your approval.
       </p>

@@ -33,7 +33,7 @@ function loadComponent(relative) {
 const expectedCards = [
   ['Free', '$0'],
   ['Sales Team', '$49'],
-  ['Sales Team + Agentic Growth Engine', '$199'],
+  ['Sales Team + Agentic Workforce', '$199'],
 ];
 
 // Canonical directory plan card lines (empire-owner lib/pricing-canonical.ts).

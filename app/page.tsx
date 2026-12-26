@@ -3,6 +3,8 @@ import PricingTableMarketing from '@/components/PricingTableMarketing'
 
 export const revalidate = 60
 
+const FUNNEL_URL = 'https://empire-funnel-factory.vercel.app/f/webdesign-smart-website-management-toronto'
+
 export default function HomePage() {
   return (
     <>
@@ -32,13 +34,15 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link prefetch={false}
-                href="/contact"
+              <a
+                href={FUNNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-white text-smw-navy font-semibold px-6 py-3.5 rounded-lg hover:bg-gray-100 transition-colors text-sm"
               >
-                Get in Touch
+                Start Your Seven Day Free Trial
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-              </Link>
+              </a>
               <Link prefetch={false}
                 href="/pricing"
                 className="inline-flex items-center justify-center gap-2 bg-smw-accent text-white font-semibold px-6 py-3.5 rounded-lg hover:bg-smw-accent-light transition-colors text-sm"
@@ -124,6 +128,18 @@ export default function HomePage() {
           </div>
 
           <PricingTableMarketing />
+
+          <div className="mt-8 text-center">
+            <a
+              href={FUNNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-smw-accent text-white font-semibold px-8 py-4 rounded-lg hover:bg-smw-accent-light transition-colors text-base"
+            >
+              See the Offer and Start Your Trial
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+          </div>
 
           <div className="mt-8 text-center">
             <Link prefetch={false}

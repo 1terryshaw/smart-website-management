@@ -36,22 +36,45 @@ const expectedCards = [
   ['Sales Team + Agentic Growth Engine', '$199'],
 ];
 
-// Verbatim feature lines from the live SWM funnel cards.
+// Canonical directory plan card lines (empire-owner lib/pricing-canonical.ts).
 const expectedFeatures = [
-  null,
   [
-    'Speed-optimized website upgrade (or single-offer funnel)',
-    'One researched local prospect a day, and an outreach email that names their problem and offers the fix',
-    'Up to 5 active follow-ups',
-    'You see, edit and approve every message before it goes out',
-    'Review requests and replies, lead capture and follow-up, run for you',
+    '"Claimed" badge - becomes "Reviews verified" once your Google rating loads',
+    'Contact info, hours, services displayed',
+    'Up to 3 photos',
+    'Star rating + Google review count',
+    'Customers call, email or visit you directly (no inquiry form)',
+    'Custom description and service area',
   ],
   [
-    'Everything in Sales Team, built for high-speed scale',
-    'Three researched prospects a day, and agents who handle outreach and replies with your approval',
-    'Up to 100 active follow-ups',
-    'You see, edit and approve every message before it goes out',
-    'Review requests and replies, lead capture and follow-up, run for you',
+    'AI outreach to commercial businesses and associations: 1 researched opportunity a day, drafted for your approval. Nothing is sent without your OK.',
+    'Customer inquiries sent straight to your inbox',
+    'AI-powered outreach: auto-follow-ups to new inquiries',
+    'Customizable email sequences for your prospects',
+    'Monthly performance report delivered to your inbox',
+    'Priority listing placement in search results',
+    'Dedicated onboarding call to get you set up',
+  ],
+  [
+    'Everything in Sales Team, plus:',
+    'Agentic Growth Engine: AI nurtures every lead automatically',
+    'Smart re-engagement for cold prospects',
+    'Review request automation after job completion',
+    'Monthly growth analysis + recommendations call',
+    'First listing in category search - guaranteed top placement',
+  ],
+];
+const expectedExpanded = [
+  [],
+  [
+    'Review highlights, a featured badge and a shareable listing link',
+    'Team inbox: assign and track leads across your team',
+    'A funnel with landing pages, built for you - keep your current website',
+  ],
+  [
+    'All Sales Team features',
+    'Custom AI persona trained on your business',
+    'Direct integrations: Google Calendar, email, SMS',
   ],
 ];
 
@@ -63,12 +86,18 @@ function checkOffer(html) {
     assert.equal(card.match(/<h3[^>]*>(.*?)<\/h3>/)[1], name);
     assert.ok(card.includes(`${price}</span>/month`));
     assert.equal(card.includes('7-day free trial included.'), i > 0);
-    if (expectedFeatures[i]) {
-      const lines = [...card.matchAll(/<\/span>([^<]+)<\/li>/g)].map(([, line]) => line);
-      assert.deepEqual(lines, expectedFeatures[i]);
-    }
+    const items = [...card.matchAll(/<li([^>]*)>.*?<\/span>([^<]+)<\/li>/g)]
+      .map(([, attrs, line]) => ({ attrs, line: line.replaceAll('&quot;', '"') }));
+    const isExtra = ({ attrs }) => attrs.includes('data-expanded-feature');
+    assert.deepEqual(items.filter((item) => !isExtra(item)).map(({ line }) => line), expectedFeatures[i]);
+    // Expanded lines are served but hidden until the toggle opens them.
+    const extra = items.filter(isExtra);
+    assert.deepEqual(extra.map(({ line }) => line), expectedExpanded[i]);
+    assert.ok(extra.every(({ attrs }) => attrs.includes('class="hidden ')));
+    assert.equal((card.match(/<button[^>]+aria-expanded="false"[^>]*>See all features<\/button>/g) || []).length, i > 0 ? 1 : 0);
     assert.match(card, /href="\/contact"[^>]*>Claim Your Free Listing<\/a>/);
   });
+  assert.doesNotMatch(html, /Speed-optimized website upgrade|built for high-speed scale/);
   for (const text of [
     'Start free. Claim your listing, then upgrade from your dashboard when you are ready.',
     'CA$49 or CA$199 plus HST', 'US$49 or US$199 with no HST', 'In the UK, pay US$49 or US$199.',

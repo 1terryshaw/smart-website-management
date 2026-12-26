@@ -78,6 +78,14 @@ const expectedExpanded = [
   ],
 ];
 
+const funnelUrl = 'https://empire-funnel-factory.vercel.app/f/webdesign-smart-website-management-toronto';
+const expectedCtas = [
+  '<a href="https://marketingteaminabox.com/directories" class="',
+  `<a href="${funnelUrl}" target="_blank" rel="noopener noreferrer" class="`,
+  `<a href="${funnelUrl}" target="_blank" rel="noopener noreferrer" class="`,
+];
+const expectedCtaLabels = ['Claim Your Free Listing', 'Start Your Seven Day Free Trial', 'Start Your Seven Day Free Trial'];
+
 function checkOffer(html) {
   const cards = [...html.matchAll(/<article[^>]+data-pricing-card="[^"]+"[^>]*>(.*?)<\/article>/gs)];
   assert.equal(cards.length, expectedCards.length);
@@ -95,7 +103,11 @@ function checkOffer(html) {
     assert.deepEqual(extra.map(({ line }) => line), expectedExpanded[i]);
     assert.ok(extra.every(({ attrs }) => attrs.includes('class="hidden ')));
     assert.equal((card.match(/<button[^>]+aria-expanded="false"[^>]*>See all features<\/button>/g) || []).length, i > 0 ? 1 : 0);
-    assert.match(card, /href="\/contact"[^>]*>Claim Your Free Listing<\/a>/);
+    // Each card has exactly one link: its own plan CTA.
+    const links = [...card.matchAll(/<a [^>]*>([^<]+)<\/a>/g)];
+    assert.equal(links.length, 1);
+    assert.ok(links[0][0].startsWith(expectedCtas[i]), links[0][0]);
+    assert.equal(links[0][1], expectedCtaLabels[i]);
   });
   assert.doesNotMatch(html, /Speed-optimized website upgrade|built for high-speed scale/);
   for (const text of [
@@ -115,7 +127,9 @@ test('pricing and homepage render only the current claim-first cards', () => {
 });
 
 test('homepage hero and pricing section link to the live funnel', () => {
-  const html = renderToStaticMarkup(React.createElement(loadComponent('app/page.tsx').default));
+  // Plan card links are covered by checkOffer.
+  const html = renderToStaticMarkup(React.createElement(loadComponent('app/page.tsx').default))
+    .replace(/<article[^>]+data-pricing-card.*?<\/article>/gs, '');
   const links = [...html.matchAll(/<a href="https:\/\/empire-funnel-factory\.vercel\.app\/f\/webdesign-smart-website-management-toronto" target="_blank" rel="noopener noreferrer"[^>]*>([^<]+)</g)];
   assert.deepEqual(links.map(([, label]) => label), ['Start Your Seven Day Free Trial', 'See the Offer and Start Your Trial']);
 });

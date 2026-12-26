@@ -1,9 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 
-type Plan = { id: string; name: string; price: number; features: string[]; expandedFeatures?: string[] }
+type Cta = { label: string; href: string; newTab?: boolean }
+type Plan = { id: string; name: string; price: number; cta: Cta; features: string[]; expandedFeatures?: string[] }
+
+const CLAIM_CTA: Cta = { label: 'Claim Your Free Listing', href: 'https://marketingteaminabox.com/directories' }
+const TRIAL_CTA: Cta = {
+  label: 'Start Your Seven Day Free Trial',
+  href: 'https://empire-funnel-factory.vercel.app/f/webdesign-smart-website-management-toronto',
+  newTab: true,
+}
 
 // Canonical directory plan cards (empire-owner lib/pricing-canonical.ts), not the SWM funnel cards.
 const plans: Plan[] = [
@@ -11,6 +18,7 @@ const plans: Plan[] = [
     id: 'free',
     name: 'Free',
     price: 0,
+    cta: CLAIM_CTA,
     features: [
       '"Claimed" badge - becomes "Reviews verified" once your Google rating loads',
       'Contact info, hours, services displayed',
@@ -24,6 +32,7 @@ const plans: Plan[] = [
     id: 'sales-team',
     name: 'Sales Team',
     price: 49,
+    cta: TRIAL_CTA,
     features: [
       'AI outreach to commercial businesses and associations: 1 researched opportunity a day, drafted for your approval. Nothing is sent without your OK.',
       'Customer inquiries sent straight to your inbox',
@@ -43,6 +52,7 @@ const plans: Plan[] = [
     id: 'agentic-growth-engine',
     name: 'Sales Team + Agentic Growth Engine',
     price: 199,
+    cta: TRIAL_CTA,
     features: [
       'Everything in Sales Team, plus:',
       'Agentic Growth Engine: AI nurtures every lead automatically',
@@ -110,13 +120,14 @@ export default function PricingTableMarketing() {
                 {expanded[plan.id] ? 'Hide features' : 'See all features'}
               </button>
             )}
-            <Link
-              prefetch={false}
-              href="/contact"
+            <a
+              href={plan.cta.href}
+              target={plan.cta.newTab ? '_blank' : undefined}
+              rel={plan.cta.newTab ? 'noopener noreferrer' : undefined}
               className="mt-6 rounded-lg bg-smw-accent px-4 py-3 text-center font-semibold text-white hover:bg-smw-accent-light"
             >
-              Claim Your Free Listing
-            </Link>
+              {plan.cta.label}
+            </a>
           </article>
         ))}
       </section>

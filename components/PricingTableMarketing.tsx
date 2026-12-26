@@ -1,15 +1,23 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
 
-const plans = [
+type Plan = { id: string; name: string; price: number; features: string[]; expandedFeatures?: string[] }
+
+// Canonical directory plan cards (empire-owner lib/pricing-canonical.ts), not the SWM funnel cards.
+const plans: Plan[] = [
   {
     id: 'free',
     name: 'Free',
     price: 0,
     features: [
-      'Claim your directory listing and get found by local buyers',
-      'Show your contact details, services and up to 3 photos',
-      'Display your star rating and review count',
-      'Let customers contact you directly',
+      '"Claimed" badge - becomes "Reviews verified" once your Google rating loads',
+      'Contact info, hours, services displayed',
+      'Up to 3 photos',
+      'Star rating + Google review count',
+      'Customers call, email or visit you directly (no inquiry form)',
+      'Custom description and service area',
     ],
   },
   {
@@ -17,11 +25,18 @@ const plans = [
     name: 'Sales Team',
     price: 49,
     features: [
-      'Speed-optimized website upgrade (or single-offer funnel)',
-      'One researched local prospect a day, and an outreach email that names their problem and offers the fix',
-      'Up to 5 active follow-ups',
-      'You see, edit and approve every message before it goes out',
-      'Review requests and replies, lead capture and follow-up, run for you',
+      'AI outreach to commercial businesses and associations: 1 researched opportunity a day, drafted for your approval. Nothing is sent without your OK.',
+      'Customer inquiries sent straight to your inbox',
+      'AI-powered outreach: auto-follow-ups to new inquiries',
+      'Customizable email sequences for your prospects',
+      'Monthly performance report delivered to your inbox',
+      'Priority listing placement in search results',
+      'Dedicated onboarding call to get you set up',
+    ],
+    expandedFeatures: [
+      'Review highlights, a featured badge and a shareable listing link',
+      'Team inbox: assign and track leads across your team',
+      'A funnel with landing pages, built for you - keep your current website',
     ],
   },
   {
@@ -29,16 +44,24 @@ const plans = [
     name: 'Sales Team + Agentic Growth Engine',
     price: 199,
     features: [
-      'Everything in Sales Team, built for high-speed scale',
-      'Three researched prospects a day, and agents who handle outreach and replies with your approval',
-      'Up to 100 active follow-ups',
-      'You see, edit and approve every message before it goes out',
-      'Review requests and replies, lead capture and follow-up, run for you',
+      'Everything in Sales Team, plus:',
+      'Agentic Growth Engine: AI nurtures every lead automatically',
+      'Smart re-engagement for cold prospects',
+      'Review request automation after job completion',
+      'Monthly growth analysis + recommendations call',
+      'First listing in category search - guaranteed top placement',
+    ],
+    expandedFeatures: [
+      'All Sales Team features',
+      'Custom AI persona trained on your business',
+      'Direct integrations: Google Calendar, email, SMS',
     ],
   },
 ]
 
 export default function PricingTableMarketing() {
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+
   return (
     <>
       <section aria-label="Pricing tiers" className="grid gap-6 lg:grid-cols-3">
@@ -57,18 +80,40 @@ export default function PricingTableMarketing() {
             <p className="mt-2 text-sm font-semibold text-smw-dark">
               {plan.price ? '7-day free trial included.' : 'No monthly commitment.'}
             </p>
-            <ul className="my-6 flex-1 space-y-3 border-t border-gray-100 pt-6">
+            <ul id={`${plan.id}-features`} className="mt-6 flex-1 space-y-3 border-t border-gray-100 pt-6">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex gap-2 text-sm text-smw-dark">
                   <span aria-hidden="true" className="text-green-600">&#10003;</span>
                   {feature}
                 </li>
               ))}
+              {/* Always in the served HTML; hidden until the toggle opens them. */}
+              {plan.expandedFeatures?.map((feature) => (
+                <li
+                  key={feature}
+                  data-expanded-feature=""
+                  className={`${expanded[plan.id] ? 'flex' : 'hidden'} gap-2 text-sm text-smw-dark`}
+                >
+                  <span aria-hidden="true" className="text-green-600">&#10003;</span>
+                  {feature}
+                </li>
+              ))}
             </ul>
+            {plan.expandedFeatures && (
+              <button
+                type="button"
+                aria-expanded={!!expanded[plan.id]}
+                aria-controls={`${plan.id}-features`}
+                className="mt-3 text-left text-sm font-semibold text-smw-accent"
+                onClick={() => setExpanded((e) => ({ ...e, [plan.id]: !e[plan.id] }))}
+              >
+                {expanded[plan.id] ? 'Hide features' : 'See all features'}
+              </button>
+            )}
             <Link
               prefetch={false}
               href="/contact"
-              className="rounded-lg bg-smw-accent px-4 py-3 text-center font-semibold text-white hover:bg-smw-accent-light"
+              className="mt-6 rounded-lg bg-smw-accent px-4 py-3 text-center font-semibold text-white hover:bg-smw-accent-light"
             >
               Claim Your Free Listing
             </Link>

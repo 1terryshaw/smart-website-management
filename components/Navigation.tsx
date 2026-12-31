@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/case-studies', label: 'Case Studies' },
   { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export default function Navigation() {
@@ -29,7 +30,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <Link prefetch={false}
                 key={link.href}
@@ -40,17 +41,17 @@ export default function Navigation() {
               </Link>
             ))}
             <Link prefetch={false}
-              href="/contact"
+              href="https://go.smartwebsitemanagement.ca/"
               className="ml-3 text-sm font-medium text-white bg-smw-accent hover:bg-smw-accent-light px-4 py-2 rounded transition-colors"
             >
-              Get Started
+              Explore Sales Team
             </Link>
           </div>
 
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden text-gray-300 hover:text-white p-2"
+            className="lg:hidden text-gray-300 hover:text-white p-2"
             aria-label="Toggle menu"
           >
             {mobileOpen ? (
@@ -67,7 +68,7 @@ export default function Navigation() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="md:hidden pb-4 border-t border-white/5 mt-2 pt-3">
+          <div className="lg:hidden pb-4 border-t border-white/5 mt-2 pt-3">
             {NAV_LINKS.map((link) => (
               <Link prefetch={false}
                 key={link.href}
@@ -79,11 +80,11 @@ export default function Navigation() {
               </Link>
             ))}
             <Link prefetch={false}
-              href="/contact"
+              href="https://go.smartwebsitemanagement.ca/"
               onClick={() => setMobileOpen(false)}
               className="block text-sm font-medium text-white bg-smw-accent hover:bg-smw-accent-light px-3 py-2.5 rounded mt-2 text-center transition-colors"
             >
-              Get Started
+              Explore Sales Team
             </Link>
           </div>
         )}

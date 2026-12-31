@@ -3,7 +3,7 @@ import PricingTableMarketing from '@/components/PricingTableMarketing'
 
 export const revalidate = 60
 
-const FUNNEL_URL = 'https://empire-funnel-factory.vercel.app/f/webdesign-smart-website-management-toronto'
+const FUNNEL_URL = 'https://go.smartwebsitemanagement.ca/'
 
 export default function HomePage() {
   return (
@@ -24,13 +24,12 @@ export default function HomePage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
-              Your marketing team,{' '}
-              <span className="text-smw-accent">on autopilot.</span>
+              Five new prospects,{' '}
+              <span className="text-smw-accent">every Monday.</span>
             </h1>
 
             <p className="text-lg text-gray-400 max-w-xl mb-10 leading-relaxed">
-              We build your website, run your CRM, capture your leads, and grow your Google reviews.
-              All powered by the Marketing Team in a Box platform.
+              Sales Team researches five potential customers each week and writes a personal introduction for each one. You choose whom to contact. We also build the website or landing page they’ll visit.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
@@ -87,10 +86,18 @@ export default function HomePage() {
           <div className="mb-8">
             <span className="text-xs font-semibold uppercase tracking-widest text-smw-accent">What We Do</span>
             <h2 className="text-2xl sm:text-3xl font-bold text-smw-navy mt-2">Three services. One subscription.</h2>
-            <p className="text-smw-slate mt-2 max-w-lg">Everything your small service business needs to get found online, capture leads, and grow reviews.</p>
+            <p className="text-smw-slate mt-2 max-w-lg">Start conversations, give prospects a place to learn more and follow up when they reply.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all">
+              <div className="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
+                <svg className="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+              </div>
+              <h3 className="font-bold text-lg text-smw-navy mb-2">Personalized Outreach</h3>
+              <p className="text-sm text-smw-slate">See who we recommend, why they’re a fit and what you could say. Edit each email before you approve it.</p>
+            </div>
+
             <div className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all">
               <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
                 <svg className="w-6 h-6 text-smw-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
@@ -107,13 +114,6 @@ export default function HomePage() {
               <p className="text-sm text-smw-slate">CRM, speed-to-lead, review requests, review responses, and nurture sequences, all automated.</p>
             </div>
 
-            <div className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all">
-              <div className="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-              </div>
-              <h3 className="font-bold text-lg text-smw-navy mb-2">Lead Generation</h3>
-              <p className="text-sm text-smw-slate">AI tools like AskAboutMyDog.com and DoINeedAPro that funnel qualified leads to your pipeline.</p>
-            </div>
           </div>
         </div>
       </section>
@@ -157,7 +157,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <div className="mb-8">
             <span className="text-xs font-semibold uppercase tracking-widest text-smw-accent">Case Studies</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-smw-navy mt-2">Real results for real businesses.</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-smw-navy mt-2">How two businesses find new customers</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -167,29 +167,27 @@ export default function HomePage() {
               className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-medium text-smw-accent bg-smw-accent/10 px-2 py-0.5 rounded">CRM Setup</span>
+                <span className="text-xs font-medium text-smw-accent bg-smw-accent/10 px-2 py-0.5 rounded">Local enquiries</span>
                 <span className="text-xs text-smw-slate">El Salvador</span>
               </div>
-              <h3 className="font-bold text-lg text-smw-navy mb-2">Casa Can - Centro Canino</h3>
-              <p className="text-sm text-smw-slate mb-3">From zero digital presence to fully automated lead pipeline. AskAboutMyDog.com integration driving qualified leads.</p>
+              <h3 className="font-bold text-lg text-smw-navy mb-2">Casa Can Centro Canino</h3>
+              <p className="text-sm text-smw-slate mb-3">A dog owner describes a training problem online. Casa Can gets the details it needs to start a helpful conversation.</p>
               <span className="text-sm font-medium text-smw-accent group-hover:underline">Read case study &rarr;</span>
             </Link>
 
             {/* K59 */}
-            <a
-              href="https://k59surfresort.com"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link prefetch={false}
+              href="/case-studies#k59"
               className="group bg-white rounded-xl p-6 border border-gray-100 hover:border-smw-accent/30 hover:shadow-md transition-all"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Migration</span>
+                <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Group outreach</span>
                 <span className="text-xs text-smw-slate">El Salvador</span>
               </div>
-              <h3 className="font-bold text-lg text-smw-navy mb-2">K59 Surf Resort</h3>
-              <p className="text-sm text-smw-slate mb-3">Migrated from GoHighLevel to Next.js/Supabase/Vercel. Saved $200/month, improved page speed 3x.</p>
-              <span className="text-sm font-medium text-smw-accent group-hover:underline">Visit live site &rarr;</span>
-            </a>
+              <h3 className="font-bold text-lg text-smw-navy mb-2">K59 Surf Hotel</h3>
+              <p className="text-sm text-smw-slate mb-3">Five researched group prospects, five personal introductions and a bilingual dashboard where the owner decides whom to contact.</p>
+              <span className="text-sm font-medium text-smw-accent group-hover:underline">Read case study &rarr;</span>
+            </Link>
           </div>
         </div>
       </section>
